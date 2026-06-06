@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Submissions - UNZAHSSA Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
+                    <li><a href="/admin/students.html">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Internship Applications Registry</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <div class="card glass" style="padding: 20px; text-align: center; margin-bottom: 25px;">
+                    <h3>Modular View Notice</h3>
+                    <p class="muted">All student profiles, CV builders, letters data, and credentials uploads are fully managed through the main Student Registry desk.</p>
+                    <a href="/admin/students.html" class="btn btn-primary" style="margin-top: 15px;">Go to Student Registry &rarr;</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+            }
+        });
+    </script>
+</body>
+</html>

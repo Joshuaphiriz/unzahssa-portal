@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registry - UNZAHSSA Admin Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
+                    <li><a href="/admin/students.html" class="active">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Student Registry & Lookups</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <!-- Filters panel -->
+                <div class="card glass" style="padding: 20px; margin-bottom: 25px;">
+                    <div class="lookup-form-row">
+                        <input type="text" id="student-search-input" placeholder="Search by name, computer number, or email..." oninput="AdminStudents.loadList()">
+                        
+                        <select id="filter-year" onchange="AdminStudents.loadList()">
+                            <option value="">All Years</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="5th Year+">5th Year+</option>
+                        </select>
+
+                        <select id="filter-affiliation" onchange="AdminStudents.loadList()">
+                            <option value="">All Affiliations</option>
+                            <option value="Non-Affiliated">Non-Affiliated</option>
+                            <option value="Pending">Pending Validation</option>
+                            <option value="Affiliated Member">Affiliated Member</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Students Registry List -->
+                <div class="card glass" style="padding: 20px;">
+                    <div class="history-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Computer No.</th>
+                                    <th>Programme</th>
+                                    <th>Year</th>
+                                    <th>Affiliation Status</th>
+                                    <th>Member No.</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-registry-tbody">
+                                <tr>
+                                    <td colspan="7" class="center muted">Loading students directory...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="student-detail-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Student Profile Details</h2>
+                <span onclick="AdminStudents.closeDetailModal()" class="close-modal-btn">&times;</span>
+            </div>
+            <div id="student-modal-details-wrapper" style="padding: 15px 0;">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+                AdminStudents.loadList();
+            }
+        });
+    </script>
+</body>
+</html>

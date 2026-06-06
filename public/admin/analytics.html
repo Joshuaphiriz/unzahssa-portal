@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Reports - UNZAHSSA Admin Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
+                    <li><a href="/admin/students.html">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html" class="active">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Analytics & Interactive Reports</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <!-- Analytics Cards Grid -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Students by Programme -->
+                    <div class="chart-card">
+                        <h3>Students by Programme Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-programme"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Registrations Over Time -->
+                    <div class="chart-card">
+                        <h3>Registrations Trend Timeline</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-timeline"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Affiliation Status -->
+                    <div class="chart-card">
+                        <h3>Affiliation status Breakdown</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-affiliation"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Year of Study -->
+                    <div class="chart-card">
+                        <h3>Students Year of Study Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-year"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 5: Revenue Over Time -->
+                    <div class="chart-card">
+                        <h3>Association Affiliations Revenue Timeline (ZMW)</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-revenue"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 6: Top Target Orgs -->
+                    <div class="chart-card">
+                        <h3>Popular Student Target Institutions</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-organizations"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 7: Documents stats -->
+                    <div class="chart-card">
+                        <h3>Documents Upload Status Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-documents"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 8: Queries Status -->
+                    <div class="chart-card">
+                        <h3>Grievance Queries Resolution Status</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-queries"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/charts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+                
+                // Initialize Chart configurations
+                PortalCharts.initAll();
+            }
+        });
+    </script>
+</body>
+</html>

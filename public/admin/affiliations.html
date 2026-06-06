@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliation Approvals - UNZAHSSA Admin Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
+                    <li><a href="/admin/students.html">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html" class="active">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Affiliations & Mobile Money Verification</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <!-- Tabs navigation -->
+                <div class="settings-tabs-row">
+                    <button id="tab-pending-btn" onclick="AdminAffiliations.switchView('pending')" class="settings-tab-btn active">Pending Approval</button>
+                    <button id="tab-all-btn" onclick="AdminAffiliations.switchView('all')" class="settings-tab-btn">All Submissions</button>
+                </div>
+
+                <!-- Main View area -->
+                <div id="pending-approvals-view">
+                    <h2 class="section-title">Pending Payment Validations</h2>
+                    <p class="muted" style="margin-bottom: 20px;">Review transaction IDs against your Mobile Money statement, and click Approve to generate membership credentials.</p>
+                    
+                    <div id="pending-cards-container" class="dashboard-grid-two-col">
+                        <p class="muted">Loading pending references queue...</p>
+                    </div>
+                </div>
+
+                <div id="all-submissions-view" class="hide">
+                    <h2 class="section-title">Affiliation Reference Logs</h2>
+                    <div class="card glass" style="padding: 20px;">
+                        <div class="history-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date Submitted</th>
+                                        <th>Student Name</th>
+                                        <th>Student No.</th>
+                                        <th>Provider</th>
+                                        <th>Reference ID</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Verified By</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-affiliations-tbody">
+                                    <tr>
+                                        <td colspan="8" class="center muted">Loading transactions database...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reject notes Modal -->
+    <div id="reject-note-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>Reject Transaction Reference</h2>
+                <span onclick="AdminAffiliations.closeRejectModal()" class="close-modal-btn">&times;</span>
+            </div>
+            <form id="reject-payment-form" style="padding: 15px 0;">
+                <div class="form-group">
+                    <label for="reject-notes">Reason for rejection *</label>
+                    <textarea id="reject-notes" rows="4" placeholder="e.g. Transaction ID not found on Airtel statement." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger btn-block">Confirm Rejection</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+                AdminAffiliations.init();
+            }
+        });
+    </script>
+</body>
+</html>

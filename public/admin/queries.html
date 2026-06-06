@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queries Desk - UNZAHSSA Admin Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
+                    <li><a href="/admin/students.html">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html" class="active">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Student Grievance & Academic Queries Reply Desk</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <div class="forum-workspace-grid">
+                    <!-- Left: Grievance tickets list -->
+                    <div class="posts-list-card glass">
+                        <div class="settings-tabs-row" style="margin-bottom: 15px;">
+                            <button id="filter-all-btn" onclick="AdminQueries.setFilter('')" class="settings-tab-btn active">All Tickets</button>
+                            <button id="filter-pending-btn" onclick="AdminQueries.setFilter('pending')" class="settings-tab-btn">Pending</button>
+                        </div>
+                        <div id="admin-queries-container" class="queries-list-flow">
+                            <p class="muted">Loading query tickets database...</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Thread detail message workspace -->
+                    <div id="admin-query-detail-pane" class="thread-detail-card glass inactive">
+                        <div class="select-thread-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2 22L7 20.6622C8.47093 21.513 10.1786 22 12 22Z" stroke-width="2"/></svg>
+                            <p>Select a student grievance ticket to review message log and compose replies.</p>
+                        </div>
+                        <div id="admin-query-detail-wrapper" class="thread-content-wrapper hide">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+                AdminQueries.loadList();
+            }
+        });
+    </script>
+</body>
+</html>

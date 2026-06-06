@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Profile - UNZAHSSA Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="auth-body">
+    <div class="auth-card register-card glass">
+        <div class="auth-header">
+            <img src="/assets/logo.png" class="portal-logo" alt="UNZAHSSA Crest">
+            <h2 class="portal-title">Create Student Profile</h2>
+            <p>Register to access the student union services</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="e.g. Grace Tembo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student_number">Computer / Student Number *</label>
+                    <input type="text" id="student_number" name="student_number" placeholder="e.g. 2022010000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="year_of_study">Year of Study *</label>
+                    <select id="year_of_study" name="year_of_study" required>
+                        <option value="" disabled selected>Select year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="5th Year+">5th Year+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="academic_programme">Academic Programme *</label>
+                    <select id="academic_programme" name="academic_programme" required>
+                        <option value="" disabled selected>Select programme</option>
+                        <option value="Bachelor of Arts in Development Studies">Bachelor of Arts in Development Studies</option>
+                        <option value="Bachelor of Arts in French Studies">Bachelor of Arts in French Studies</option>
+                        <option value="Bachelor of Arts in Gender Studies">Bachelor of Arts in Gender Studies</option>
+                        <option value="Bachelor of Arts in Heritage Studies">Bachelor of Arts in Heritage Studies</option>
+                        <option value="Bachelor of Arts in History">Bachelor of Arts in History</option>
+                        <option value="Bachelor of Arts in Library and Information Science">Bachelor of Arts in Library and Information Science</option>
+                        <option value="Bachelor of Arts in Linguistics">Bachelor of Arts in Linguistics</option>
+                        <option value="Bachelor of Arts in Literature and Languages">Bachelor of Arts in Literature and Languages</option>
+                        <option value="Bachelor of Arts in Mass Communication">Bachelor of Arts in Mass Communication</option>
+                        <option value="Bachelor of Arts in Philosophy">Bachelor of Arts in Philosophy</option>
+                        <option value="Bachelor of Arts in Political Science">Bachelor of Arts in Political Science</option>
+                        <option value="Bachelor of Arts in Population Studies">Bachelor of Arts in Population Studies</option>
+                        <option value="Bachelor of Arts in Psychology">Bachelor of Arts in Psychology</option>
+                        <option value="Bachelor of Arts in Public Administration">Bachelor of Arts in Public Administration</option>
+                        <option value="Bachelor of Arts in Religious Studies">Bachelor of Arts in Religious Studies</option>
+                        <option value="Bachelor of Arts in Social Work">Bachelor of Arts in Social Work</option>
+                        <option value="Bachelor of Arts in Sociology">Bachelor of Arts in Sociology</option>
+                        <option value="Bachelor of Arts in Special Education">Bachelor of Arts in Special Education</option>
+                        <option value="Bachelor of Social Work">Bachelor of Social Work</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+260 9XX XXX XXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat your password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 15px;">Create Profile</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="/login.html">Login Here</a></p>
+            <p><a href="/" class="back-link">&larr; Back to Home</a></p>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const settings = await App.getSettings();
+            App.applyBranding(settings);
+
+            const form = document.getElementById('register-form');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const password = document.getElementById('password').value;
+                const confirm_password = document.getElementById('confirm_password').value;
+
+                if (password !== confirm_password) {
+                    App.showToast('Passwords do not match!', 'error');
+                    return;
+                }
+
+                const payload = {
+                    full_name: document.getElementById('full_name').value.trim(),
+                    student_number: document.getElementById('student_number').value.trim(),
+                    password,
+                    year_of_study: document.getElementById('year_of_study').value,
+                    academic_programme: document.getElementById('academic_programme').value,
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim()
+                };
+
+                const response = await App.api('/api/auth/student/register', {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                if (response && response.success) {
+                    App.showToast('Profile created successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/student/dashboard.html';
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

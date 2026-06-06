@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - UNZAHSSA Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="auth-body">
+    <div class="auth-card glass">
+        <div class="auth-header">
+            <img src="/assets/logo.png" class="portal-logo" alt="UNZAHSSA Crest">
+            <h2 class="portal-title">UNZAHSSA Student Portal</h2>
+            <p>Enter your credentials to access your dashboard</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <div class="form-group">
+                <label for="student_number">Computer / Student Number</label>
+                <input type="text" id="student_number" name="student_number" placeholder="e.g. 2022010000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>New student? <a href="/register.html">Create Student Profile</a></p>
+            <p><a href="/" class="back-link">&larr; Back to Home</a></p>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const settings = await App.getSettings();
+            App.applyBranding(settings);
+
+            // Check if already logged in
+            const userCheck = await fetch('/api/auth/check').then(r => r.json());
+            if (userCheck.loggedIn && userCheck.role === 'student') {
+                window.location.href = '/student/dashboard.html';
+            }
+
+            const form = document.getElementById('login-form');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const student_number = document.getElementById('student_number').value.trim();
+                const password = document.getElementById('password').value;
+
+                const response = await App.api('/api/auth/student/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ student_number, password })
+                });
+
+                if (response && response.success) {
+                    App.showToast('Login successful!', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/student/dashboard.html';
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

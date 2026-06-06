@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Internship Wizard - UNZAHSSA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/internship.css">
+</head>
+<body class="wizard-body">
+    <!-- Topbar -->
+    <nav class="wizard-topbar">
+        <div class="header-left">
+            <span class="orange-circle-logo">🎓</span>
+            <div>
+                <h2 class="intern-header-title">Uncle Bob v2026</h2>
+                <p class="intern-header-sub">UNZAHSSA STUDENT PORTAL</p>
+            </div>
+        </div>
+        <a href="/" class="admin-login-btn">&larr; Home</a>
+    </nav>
+
+    <div class="wizard-container">
+        <h1 class="wizard-header-title">Student Internship Portal</h1>
+        <p class="wizard-subtitle">Complete all three sections to submit your internship application.</p>
+
+        <!-- Wizard Tabs Row -->
+        <div class="wizard-tabs-row">
+            <button id="tab-1-btn" onclick="InternshipWizard.switchTab(1)" class="wizard-tab-btn active">1. Register</button>
+            <button id="tab-2-btn" onclick="InternshipWizard.switchTab(2)" class="wizard-tab-btn locked" disabled>2. CV & Letter</button>
+            <button id="tab-3-btn" onclick="InternshipWizard.switchTab(3)" class="wizard-tab-btn locked" disabled>3. Documents</button>
+        </div>
+
+        <!-- ================== STEP 1: REGISTER ================== -->
+        <div id="step-1-pane" class="wizard-step-pane">
+            <!-- Lookup card -->
+            <div class="lookup-card glass">
+                <h3>Returning Student? Look Up Your Record</h3>
+                <div class="lookup-form-row">
+                    <input type="text" id="lookup-student-number" placeholder="Enter your Computer / Student Number">
+                    <button onclick="InternshipWizard.lookupRecord()" class="btn btn-primary">🔍 Look Up</button>
+                </div>
+            </div>
+
+            <!-- Student Registration Card -->
+            <div class="card glass">
+                <div class="card-header" style="border: none; padding-bottom: 0;">
+                    <h2 class="section-title">Student Registration <span id="registration-saved-badge" class="green-saved-badge hide">✓ Saved</span></h2>
+                </div>
+                
+                <form id="internship-registration-form" class="dashboard-form" style="padding: 20px;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="reg-full-name">Full Name *</label>
+                            <input type="text" id="reg-full-name" placeholder="e.g. Grace Tembo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-student-number">Computer / Student Number *</label>
+                            <input type="text" id="reg-student-number" placeholder="e.g. 2022010000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-year-of-study">Year of Study *</label>
+                            <select id="reg-year-of-study" required>
+                                <option value="" disabled selected>Select year</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="5th Year+">5th Year+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-academic-programme">Academic Programme *</label>
+                            <select id="reg-academic-programme" required>
+                                <option value="" disabled selected>Select programme</option>
+                                <option value="Bachelor of Arts in Development Studies">Bachelor of Arts in Development Studies</option>
+                                <option value="Bachelor of Arts in French Studies">Bachelor of Arts in French Studies</option>
+                                <option value="Bachelor of Arts in Gender Studies">Bachelor of Arts in Gender Studies</option>
+                                <option value="Bachelor of Arts in Heritage Studies">Bachelor of Arts in Heritage Studies</option>
+                                <option value="Bachelor of Arts in History">Bachelor of Arts in History</option>
+                                <option value="Bachelor of Arts in Library and Information Science">Bachelor of Arts in Library and Information Science</option>
+                                <option value="Bachelor of Arts in Linguistics">Bachelor of Arts in Linguistics</option>
+                                <option value="Bachelor of Arts in Literature and Languages">Bachelor of Arts in Literature and Languages</option>
+                                <option value="Bachelor of Arts in Mass Communication">Bachelor of Arts in Mass Communication</option>
+                                <option value="Bachelor of Arts in Philosophy">Bachelor of Arts in Philosophy</option>
+                                <option value="Bachelor of Arts in Political Science">Bachelor of Arts in Political Science</option>
+                                <option value="Bachelor of Arts in Population Studies">Bachelor of Arts in Population Studies</option>
+                                <option value="Bachelor of Arts in Psychology">Bachelor of Arts in Psychology</option>
+                                <option value="Bachelor of Arts in Public Administration">Bachelor of Arts in Public Administration</option>
+                                <option value="Bachelor of Arts in Religious Studies">Bachelor of Arts in Religious Studies</option>
+                                <option value="Bachelor of Arts in Social Work">Bachelor of Arts in Social Work</option>
+                                <option value="Bachelor of Arts in Sociology">Bachelor of Arts in Sociology</option>
+                                <option value="Bachelor of Arts in Special Education">Bachelor of Arts in Special Education</option>
+                                <option value="Bachelor of Social Work">Bachelor of Social Work</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-affiliation">UNZAHSSA Affiliation</label>
+                            <select id="reg-affiliation" onchange="InternshipWizard.toggleAffiliationField()" required>
+                                <option value="Non-Affiliated">Non-Affiliated</option>
+                                <option value="Affiliated Member">Affiliated Member</option>
+                            </select>
+                        </div>
+                        <div id="affiliation-number-wrapper" class="form-group hide">
+                            <label for="reg-affiliation-number">Affiliation Number *</label>
+                            <input type="text" id="reg-affiliation-number" placeholder="e.g. UNZAHSSA-2024-001">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <input type="tel" id="reg-phone" placeholder="+260 9XX XXX XXX">
+                        </div>
+                    </div>
+
+                    <!-- Target Organizations tags input -->
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>Target Institutions / Organisations</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="target-org-input" placeholder="Type an organisation name and press Enter">
+                            <button type="button" onclick="InternshipWizard.addTargetOrg()" class="btn btn-secondary">+</button>
+                        </div>
+                        <div id="target-orgs-container" class="tags-container">
+                            <!-- Tags here -->
+                        </div>
+                    </div>
+
+                    <button type="submit" id="save-registration-btn" class="btn btn-primary" style="margin-top: 20px;">Save Registration</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================== STEP 2: CV & LETTER ================== -->
+        <div id="step-2-pane" class="wizard-step-pane hide">
+            <!-- Locked Alert -->
+            <div id="step-2-locked-alert" class="card glass center" style="padding: 40px;">
+                <p style="color: #3182ce; font-weight: 500; font-size: 15px;">Please complete Step 1 &mdash; Registration first.</p>
+                <p class="muted">Save your registration details before building your CV.</p>
+            </div>
+
+            <div id="step-2-unlocked-content" class="hide">
+                <div class="dashboard-grid-two-col">
+                    <!-- Left: CV Builder form -->
+                    <div class="card glass" style="padding: 20px;">
+                        <h2 class="section-title">Build Your Professional CV</h2>
+                        <form id="cv-builder-form" class="dashboard-form">
+                            <div class="form-group">
+                                <label for="cv-objective">Career Objective</label>
+                                <textarea id="cv-objective" rows="4" placeholder="Briefly introduce your career goals and what you offer..."></textarea>
+                            </div>
+
+                            <div class="cv-section-repeater">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                                    <label>Education History</label>
+                                    <button type="button" onclick="InternshipWizard.addEducationField()" class="btn btn-sm btn-ghost">+ Add School</button>
+                                </div>
+                                <div id="education-repeater-container">
+                                    <!-- Dynamic fields -->
+                                </div>
+                            </div>
+
+                            <div class="cv-section-repeater" style="margin-top: 20px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                                    <label>Work Experience</label>
+                                    <button type="button" onclick="InternshipWizard.addExperienceField()" class="btn btn-sm btn-ghost">+ Add Company</button>
+                                </div>
+                                <div id="experience-repeater-container">
+                                    <!-- Dynamic fields -->
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 20px;">
+                                <label for="cv-skills">Skills & Core Competencies (Comma Separated)</label>
+                                <input type="text" id="cv-skills" placeholder="e.g. Data Analysis, Research, Public Speaking">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cv-achievements">Achievements & Extras</label>
+                                <textarea id="cv-achievements" rows="3" placeholder="Grievances resolutions, societies, leadership roles..."></textarea>
+                            </div>
+
+                            <div class="cv-section-repeater">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                                    <label>Professional Referees</label>
+                                    <button type="button" onclick="InternshipWizard.addRefereeField()" class="btn btn-sm btn-ghost">+ Add Referee</button>
+                                </div>
+                                <div id="referees-repeater-container">
+                                    <!-- Dynamic fields -->
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                                <button type="submit" class="btn btn-primary">Save CV Details</button>
+                                <button type="button" onclick="InternshipWizard.downloadCVPDF()" class="btn btn-secondary">Download CV PDF</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Application Letter Generation -->
+                    <div class="card glass" style="padding: 20px;">
+                        <h2 class="section-title">Tailored Application Letters</h2>
+                        <p class="muted">Generate structured, professional application letters for your target institutions.</p>
+
+                        <div class="dashboard-form" style="margin-top: 20px;">
+                            <div class="form-group">
+                                <label for="letter-target-org">Select Target Organisation</label>
+                                <select id="letter-target-org" onchange="InternshipWizard.autoGenerateLetterText()">
+                                    <option value="" disabled selected>Select an organisation...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="letter-position">Applying Position / Department</label>
+                                <input type="text" id="letter-position" value="Internship Attachment" oninput="InternshipWizard.autoGenerateLetterText()">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Letter Content Preview</label>
+                                <textarea id="letter-content-text" rows="12" placeholder="Your tailored application letter text will auto-generate here..."></textarea>
+                            </div>
+
+                            <button onclick="InternshipWizard.generateAndDownloadLetter()" class="btn btn-primary btn-block">Download Letter PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================== STEP 3: DOCUMENTS ================== -->
+        <div id="step-3-pane" class="wizard-step-pane hide">
+            <!-- Locked Alert -->
+            <div id="step-3-locked-alert" class="card glass center" style="padding: 40px;">
+                <p style="color: #3182ce; font-weight: 500; font-size: 15px;">Please complete Step 1 &mdash; Registration first.</p>
+                <p class="muted">Your student profile is needed before uploading documents.</p>
+            </div>
+
+            <div id="step-3-unlocked-content" class="hide">
+                <div class="card glass" style="padding: 25px;">
+                    <h2 class="section-title">Credentials Document Uploads</h2>
+                    <p class="muted" style="margin-bottom: 20px;">Please upload copies of your academic documents for submission verification. Allowed: PDF, JPG, PNG (Max 10MB).</p>
+
+                    <div class="dashboard-grid-two-col">
+                        <!-- NRC Upload Dropzone -->
+                        <div>
+                            <h3>National Registration Card (NRC)</h3>
+                            <div class="upload-dropzone" onclick="document.getElementById('nrc-file-input').click()">
+                                <input type="file" id="nrc-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('nrc', this)">
+                                <span>📁 Click or drag file here</span>
+                                <p>Select copy of your NRC</p>
+                            </div>
+                            <div id="nrc-status-row" class="uploaded-file-row hide">
+                                <span id="nrc-file-name" class="uploaded-file-name">nrc_copy.pdf</span>
+                                <span class="uploaded-file-status">Uploaded ✓</span>
+                            </div>
+                        </div>
+
+                        <!-- Transcript Upload Dropzone -->
+                        <div>
+                            <h3>Academic Transcript</h3>
+                            <div class="upload-dropzone" onclick="document.getElementById('transcript-file-input').click()">
+                                <input type="file" id="transcript-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('transcript', this)">
+                                <span>📁 Click or drag file here</span>
+                                <p>Select copy of your official transcript</p>
+                            </div>
+                            <div id="transcript-status-row" class="uploaded-file-row hide">
+                                <span id="transcript-file-name" class="uploaded-file-name">transcript.pdf</span>
+                                <span class="uploaded-file-status">Uploaded ✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Certificates -->
+                    <div style="margin-top: 30px;">
+                        <h3>Additional Certificates / recommendation letters</h3>
+                        <div class="upload-dropzone" onclick="document.getElementById('certs-file-input').click()">
+                            <input type="file" id="certs-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('certificate', this)">
+                            <span>📁 Click to add a certificate file</span>
+                            <p>Upload any supportive qualifications</p>
+                        </div>
+                        <div id="certificates-list" class="uploaded-certificates-container">
+                            <!-- Certificates rows -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/internship.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check state on load
+            InternshipWizard.initWizard();
+        });
+    </script>
+</body>
+</html>

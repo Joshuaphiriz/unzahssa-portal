@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - UNZAHSSA Admin Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div>
+                <div class="admin-brand">
+                    <img src="/assets/logo.png" class="portal-logo" alt="UNZAHSSA" style="width: 32px; height: 32px;">
+                    <div>
+                        <h2>UNZAHSSA</h2>
+                        <p>Admin Center</p>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li><a href="/admin/dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="/admin/students.html">Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                </ul>
+            </div>
+            <div class="admin-sidebar-footer">
+                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h2>Overview Dashboard</h2>
+                <div class="admin-profile">
+                    <span id="admin-display-name" style="font-weight:600;">Loading admin...</span>
+                    <span class="badge badge-success">Association Admin</span>
+                </div>
+            </header>
+
+            <div class="admin-container">
+                <!-- Stat Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div>
+                            <h3>Total Students</h3>
+                            <p id="stat-total-students" class="stat-value">0</p>
+                        </div>
+                        <span class="stat-icon">👥</span>
+                    </div>
+                    <div class="stat-card active-members">
+                        <div>
+                            <h3>Active Affiliated</h3>
+                            <p id="stat-active-members" class="stat-value">0</p>
+                        </div>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <div class="stat-card pending-payments">
+                        <div>
+                            <h3>Pending Payments</h3>
+                            <p id="stat-pending-payments" class="stat-value">0</p>
+                        </div>
+                        <span class="stat-icon">⏳</span>
+                    </div>
+                    <div class="stat-card open-queries">
+                        <div>
+                            <h3>Open Queries</h3>
+                            <p id="stat-open-queries" class="stat-value">0</p>
+                        </div>
+                        <span class="stat-icon">ℹ</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid-two-col">
+                    <!-- Left: Post Announcement -->
+                    <div class="card glass" style="padding: 20px;">
+                        <h2 class="section-title">Post Official News / Announcement</h2>
+                        <p class="muted">Send updates directly to all student dashboard news feeds.</p>
+
+                        <form id="admin-post-news-form" class="dashboard-form" style="margin-top: 15px;">
+                            <div class="form-group">
+                                <label for="news-title">Announcement Title</label>
+                                <input type="text" id="news-title" placeholder="e.g. Affiliation Fees Deadline Extension" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="news-content">Announcement Details</label>
+                                <textarea id="news-content" rows="6" placeholder="Write full details here..." required></textarea>
+                            </div>
+                            <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="news-pinned" style="width: auto;">
+                                <label for="news-pinned" style="margin: 0;">Pin to top of student feed</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Announcement</button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Recent Activity Log summary -->
+                    <div class="card glass" style="padding: 20px;">
+                        <h2 class="section-title">Recent Administrative Actions</h2>
+                        <p class="muted" style="margin-bottom: 20px;">Review the latest audit logs on portal operations.</p>
+                        <div id="recent-actions-container" class="audit-list-feed">
+                            <p class="muted">Loading activity logs...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const admin = await App.checkAuth('admin');
+            if (admin) {
+                document.getElementById('admin-display-name').innerText = admin.full_name;
+                
+                // Initialize Dashboard overview
+                AdminDashboard.loadOverview();
+                AdminDashboard.loadRecentActions();
+                AdminDashboard.initNewsForm();
+            }
+        });
+    </script>
+</body>
+</html>

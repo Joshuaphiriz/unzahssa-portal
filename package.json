@@ -1,0 +1,19 @@
+{
+  "name": "unzahssa-portal",
+  "version": "1.0.0",
+  "description": "UNZAHSSA Student Union Portal - University of Zambia Humanities and Social Sciences Association",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "better-sqlite3": "^11.7.0",
+    "express-session": "^1.18.1",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^10.0.0",
+    "pdfkit": "^0.15.0"
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Affiliations - UNZAHSSA Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        <!-- Top Navbar -->
+        <nav class="dashboard-navbar">
+            <div class="nav-brand">
+                <img src="/assets/logo.png" class="portal-logo" alt="Logo">
+                <div>
+                    <h3 class="portal-title">UNZAHSSA Portal</h3>
+                    <p class="nav-mode-indicator">Membership & Affiliation</p>
+                </div>
+            </div>
+            <div class="nav-user">
+                <span id="user-display-name" class="user-name-text">Loading student...</span>
+                <button onclick="App.logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <!-- Sidebar Navigation -->
+            <aside class="dashboard-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="/student/dashboard.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                        Dashboard
+                    </a></li>
+                    <li><a href="/student/affiliations.html" class="active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                        My Affiliations
+                    </a></li>
+                    <li><a href="/student/forum.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        Student Forum
+                    </a></li>
+                    <li><a href="/student/queries.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
+                        Academics Query
+                    </a></li>
+                    <li><a href="/internship/">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        Internship Sub-Portal
+                    </a></li>
+                </ul>
+
+                <div class="sidebar-contact-card glass">
+                    <h4>Finance Team</h4>
+                    <p id="finance-contact-text" class="contact-details">Loading Finance Secretary info...</p>
+                </div>
+            </aside>
+
+            <!-- Main Affiliation Workspace -->
+            <main class="dashboard-main-content">
+                <h1>My Association Affiliation</h1>
+                <p class="muted">Manage your membership status, submit subscription fees, and download official receipts.</p>
+
+                <!-- Affiliation Status Alert -->
+                <div id="affiliation-status-banner" class="status-banner inactive">
+                    <div class="status-header">
+                        <span class="status-badge-title">Membership Status:</span>
+                        <span id="affiliation-status-value" class="badge">Checking...</span>
+                    </div>
+                    <div id="affiliation-number-row" class="status-detail hide">
+                        <strong>Member Number:</strong> <span id="affiliation-number-value">None</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid-two-col">
+                    <!-- Left: Payment Submission Form -->
+                    <div class="dashboard-section-card glass">
+                        <h2 class="section-title">Renew / Purchase Affiliation</h2>
+                        <p class="section-desc">Choose your mobile money method, send the fee, and enter the transaction reference details.</p>
+
+                        <div class="fee-display-card">
+                            <span class="fee-label">Affiliation Fee:</span>
+                            <span id="affiliation-fee-value" class="fee-amount">ZMW --.--</span>
+                        </div>
+
+                        <form id="affiliation-payment-form" class="dashboard-form" style="margin-top: 20px;">
+                            <div class="form-group">
+                                <label>1. Select Mobile Money Network</label>
+                                <div class="momo-selector">
+                                    <label class="momo-option">
+                                        <input type="radio" name="payment_method" value="airtel" required checked>
+                                        <div class="momo-design airtel">Airtel Money</div>
+                                    </label>
+                                    <label class="momo-option">
+                                        <input type="radio" name="payment_method" value="mtn" required>
+                                        <div class="momo-design mtn">MTN MoMo</div>
+                                    </label>
+                                    <label class="momo-option">
+                                        <input type="radio" name="payment_method" value="zamtel" required>
+                                        <div class="momo-design zamtel">Zamtel Kwacha</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Network instructions card (updated by JS) -->
+                            <div class="instructions-box glass">
+                                <strong>Payment Number:</strong> <span id="momo-payment-number">Loading...</span><br>
+                                <p id="momo-instructions-text" style="margin-top: 5px; font-size: 0.9em;"></p>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label for="transaction_reference">2. Enter Transaction Reference / Receipt ID *</label>
+                                <input type="text" id="transaction_reference" placeholder="e.g. MP240605.1234.X4567" required>
+                                <small class="muted">Ensure this matches the reference text in the message from your network provider exactly.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Submit Reference for Verification</button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Payment Logs History -->
+                    <div class="dashboard-section-card glass">
+                        <h2 class="section-title">Reference Submission History</h2>
+                        <div class="history-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Reference</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payments-history-body">
+                                    <tr>
+                                        <td colspan="5" class="center muted">Loading submission records...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/student.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const student = await App.checkAuth('student');
+            if (student) {
+                document.getElementById('user-display-name').innerText = student.full_name;
+                const settings = await App.getSettings();
+                App.applyBranding(settings);
+
+                if (settings.finance_team_contact) {
+                    document.getElementById('finance-contact-text').innerText = settings.finance_team_contact;
+                }
+
+                // Render fee
+                const feeVal = settings.affiliation_fee || '50';
+                const curVal = settings.currency || 'ZMW';
+                document.getElementById('affiliation-fee-value').innerText = `${curVal} ${parseFloat(feeVal).toFixed(2)}`;
+
+                // Handle payment number dynamic instructions
+                const updateMomoInstructions = () => {
+                    const method = document.querySelector('input[name="payment_method"]:checked').value;
+                    let num = 'Not Set';
+                    if (method === 'airtel') num = settings.airtel_money_number || 'No Airtel line set';
+                    if (method === 'mtn') num = settings.mtn_money_number || 'No MTN line set';
+                    if (method === 'zamtel') num = settings.zamtel_money_number || 'No Zamtel line set';
+
+                    document.getElementById('momo-payment-number').innerText = num;
+                    document.getElementById('momo-instructions-text').innerText = settings.payment_instructions || 'Please send money and input reference.';
+                };
+
+                document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+                    radio.addEventListener('change', updateMomoInstructions);
+                });
+
+                updateMomoInstructions();
+
+                // Initial load
+                StudentAffiliation.loadStatus();
+            }
+        });
+    </script>
+</body>
+</html>

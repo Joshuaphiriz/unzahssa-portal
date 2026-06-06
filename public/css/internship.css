@@ -1,0 +1,387 @@
+/* Styles for the Internship Sub-Portal (Uncle Bob v2026) */
+
+/* 1. Landing Page Background and Theme */
+.internship-landing-body {
+    background: radial-gradient(circle at top, #2d1a7a, #130a3a);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.intern-landing-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.intern-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.orange-circle-logo {
+    font-size: 24px;
+    background: linear-gradient(135deg, #f5a623, #d4930d);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(245, 166, 35, 0.4);
+}
+
+.intern-header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.intern-header-sub {
+    font-size: 10px;
+    color: #a0a5cc;
+    letter-spacing: 0.1em;
+    margin: 0;
+}
+
+.admin-login-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.admin-login-btn:hover {
+    opacity: 1;
+}
+
+/* Hero Section */
+.intern-hero {
+    text-align: center;
+    max-width: 800px;
+    margin: 60px auto 40px auto;
+}
+
+.intern-hero .hero-badge {
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    color: #f5a623;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.gold-badge-dot {
+    margin-right: 4px;
+}
+
+.intern-hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    background: linear-gradient(to right, #ffffff, #f0e6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.intern-hero-sub {
+    font-size: 16px;
+    color: #ccd0f0;
+    max-width: 500px;
+    margin: 0 auto 36px auto;
+    line-height: 1.6;
+}
+
+.btn-enter-student-portal {
+    background: #f5a623;
+    color: #130a3a;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-enter-student-portal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 166, 35, 0.5);
+}
+
+/* Feature Cards Row */
+.intern-features-cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.intern-feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px;
+    flex: 1;
+    text-align: left;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.intern-feature-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.card-icon-round {
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.intern-feature-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.intern-feature-card p {
+    font-size: 12px;
+    color: #a9aed6;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Footer */
+.intern-footer {
+    text-align: center;
+    color: #696c9c;
+    font-size: 11px;
+    margin-top: 40px;
+}
+
+/* 2. Wizard Page Theme (White Background) */
+.wizard-topbar {
+    background: #1a0a4a;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+}
+
+.wizard-body {
+    background: #f7f9fc;
+    color: #2b3a4a;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.wizard-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.wizard-header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    font-style: italic;
+    color: #1a0a4a;
+    margin: 0 0 5px 0;
+}
+
+.wizard-subtitle {
+    font-size: 13px;
+    color: #718096;
+    margin: 0 0 30px 0;
+}
+
+/* Wizard step tabs */
+.wizard-tabs-row {
+    display: flex;
+    background: #edf2f7;
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 30px;
+}
+
+.wizard-tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #4a5568;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.wizard-tab-btn.active {
+    background: #ffffff;
+    color: #1a0a4a;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.wizard-tab-btn.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Repeating fields layouts */
+.repeating-form-card {
+    border-left: 3px solid #1a0a4a;
+    padding-left: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    background: #fcfcfd;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.remove-btn-row {
+    text-align: right;
+    margin-top: 10px;
+}
+
+/* File Upload drag boxes */
+.upload-dropzone {
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    margin-bottom: 20px;
+}
+
+.upload-dropzone:hover {
+    border-color: #1a0a4a;
+}
+
+.upload-dropzone p {
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    color: #718096;
+}
+
+.uploaded-file-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e2e8f0;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.uploaded-file-name {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.uploaded-file-status {
+    color: #38a169;
+    font-weight: 600;
+}
+
+/* Tags Box */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag-badge {
+    background: #e2e8f0;
+    color: #4a5568;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tag-remove {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.tag-remove:hover {
+    color: #e53e3e;
+}
+
+.lookup-card {
+    border: 1px dashed #cbd5e0;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.lookup-card h3 {
+    margin-top: 0;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.lookup-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.lookup-form-row input {
+    flex: 1;
+}
+
+.green-saved-badge {
+    background: #c6f6d5;
+    color: #22543d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+}
