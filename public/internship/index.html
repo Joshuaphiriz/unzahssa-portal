@@ -5,57 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Internship Portal - UNZAHSSA</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/internship.css">
 </head>
-<body class="internship-landing-body">
-    <div class="intern-landing-wrapper">
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-orange-200 selection:text-orange-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col">
         <!-- Header -->
-        <header class="intern-header">
-            <div class="header-left">
-                <span class="orange-circle-logo">🎓</span>
+        <header class="py-6 flex items-center justify-between border-b border-slate-200/60">
+            <div class="flex items-center gap-4">
+                <span class="text-4xl">🎓</span>
                 <div>
-                    <h2 class="intern-header-title">Uncle Bob v2026</h2>
-                    <p class="intern-header-sub">UNZAHSSA</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-slate-900 font-outfit">Uncle Bob v2026</h2>
+                    <p class="text-sm font-medium text-orange-600 tracking-wide uppercase">UNZAHSSA</p>
                 </div>
             </div>
-            <a href="/admin/login.html" class="admin-login-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <a href="/admin/login.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 Admin Login
             </a>
         </header>
 
         <!-- Hero Section -->
-        <main class="intern-hero">
-            <div class="hero-badge">
-                <span class="gold-badge-dot">●</span> University of Zambia • Humanities & Social Sciences
+        <main class="flex-1 flex flex-col items-center justify-center text-center py-20 px-4">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border border-orange-100/50 text-orange-800 text-sm font-medium mb-8 shadow-sm">
+                <span class="text-orange-500 text-xs">●</span> University of Zambia • Humanities & Social Sciences
             </div>
-            <h1 class="intern-hero-title">Internship Portal</h1>
-            <p class="intern-hero-sub">Build your CV, write your application letter, and submit your documents — all in one place.</p>
-            <a href="/internship/student.html" class="btn-enter-student-portal">Enter Student Portal &rarr;</a>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight font-outfit mb-6">Internship Portal</h1>
+            <p class="max-w-2xl text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">Build your CV, write your application letter, and submit your documents — all in one place.</p>
+            <a href="/internship/student.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-slate-900 text-white text-lg font-semibold shadow-sm hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">Enter Student Portal &rarr;</a>
         </main>
 
         <!-- Feature Cards -->
-        <section class="intern-features-cards-row">
-            <div class="intern-feature-card">
-                <div class="card-icon-round">📝</div>
-                <h3>Build Your CV</h3>
-                <p>Professional CV with writing assistance and structural formatting.</p>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 py-16">
+            <div class="bg-white rounded-xl p-8 shadow-sm border border-slate-200/60 hover:shadow-md transition-all duration-300 flex flex-col items-start text-left group hover:-translate-y-1">
+                <div class="w-14 h-14 rounded-xl bg-orange-50 text-2xl flex items-center justify-center mb-6 border border-orange-100 group-hover:bg-orange-100 transition-colors">📝</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3 font-outfit">Build Your CV</h3>
+                <p class="text-slate-600 leading-relaxed">Professional CV with writing assistance and structural formatting.</p>
             </div>
-            <div class="intern-feature-card">
-                <div class="card-icon-round">🎓</div>
-                <h3>Apply for Internships</h3>
-                <p>Generate tailored application letters instantly for target organizations.</p>
+            <div class="bg-white rounded-xl p-8 shadow-sm border border-slate-200/60 hover:shadow-md transition-all duration-300 flex flex-col items-start text-left group hover:-translate-y-1">
+                <div class="w-14 h-14 rounded-xl bg-blue-50 text-2xl flex items-center justify-center mb-6 border border-blue-100 group-hover:bg-blue-100 transition-colors">🎓</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3 font-outfit">Apply for Internships</h3>
+                <p class="text-slate-600 leading-relaxed">Generate tailored application letters instantly for target organizations.</p>
             </div>
-            <div class="intern-feature-card">
-                <div class="card-icon-round">👥</div>
-                <h3>Submit Documents</h3>
-                <p>Upload NRC, transcripts and certificates securely for validation.</p>
+            <div class="bg-white rounded-xl p-8 shadow-sm border border-slate-200/60 hover:shadow-md transition-all duration-300 flex flex-col items-start text-left group hover:-translate-y-1">
+                <div class="w-14 h-14 rounded-xl bg-emerald-50 text-2xl flex items-center justify-center mb-6 border border-emerald-100 group-hover:bg-emerald-100 transition-colors">👥</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3 font-outfit">Submit Documents</h3>
+                <p class="text-slate-600 leading-relaxed">Upload NRC, transcripts and certificates securely for validation.</p>
             </div>
         </section>
 
         <!-- Footer -->
-        <footer class="intern-footer">
+        <footer class="py-8 text-center text-slate-500 text-sm border-t border-slate-200/60 mt-auto">
             <p>&copy; 2026 UNZAHSSA Internship Committee</p>
         </footer>
     </div>

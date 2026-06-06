@@ -4,58 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>System Audit Logs - UNZAHSSA Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-    <div class="admin-layout">
+<body class="bg-gray-50 font-[Inter] text-gray-800 flex h-screen overflow-hidden">
+    <div class="flex w-full h-full relative">
         <!-- Sidebar -->
-        <aside class="admin-sidebar">
+        <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between shadow-sm flex-shrink-0 z-10">
             <div>
-                <div class="admin-brand">
-                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                <div class="p-6 flex items-center gap-3 border-b border-gray-50">
+                    <img src="/assets/logo.png" class="portal-logo w-9 h-9 rounded-xl shadow-sm" alt="Logo">
                     <div>
-                        <h2>UNZAHSSA</h2>
-                        <p>Admin Center</p>
+                        <h2 class="font-[Outfit] font-bold text-gray-900 leading-tight">UNZAHSSA</h2>
+                        <p class="text-xs text-gray-500 font-medium">Admin Center</p>
                     </div>
                 </div>
-                <ul class="admin-menu">
-                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
-                    <li><a href="/admin/students.html">Student Registry</a></li>
-                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
-                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
-                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
-                    <li><a href="/admin/audit.html" class="active">System Audit Logs</a></li>
-                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                <ul class="p-4 space-y-1.5 overflow-y-auto">
+                    <li><a href="/admin/dashboard.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📊</span> Dashboard</a></li>
+                    <li><a href="/admin/students.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">🎓</span> Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">💳</span> Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">💬</span> Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📈</span> Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html" class="flex items-center px-4 py-2.5 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm transition-all shadow-sm"><span class="mr-3 opacity-70">🛡️</span> System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">⚙️</span> Portal Settings</a></li>
                 </ul>
             </div>
-            <div class="admin-sidebar-footer">
-                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            <div class="p-4 border-t border-gray-50">
+                <button onclick="App.logout()" class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all shadow-sm">
+                    <span class="mr-2">🚪</span> Logout
+                </button>
             </div>
         </aside>
 
         <!-- Main Workspace -->
-        <main class="admin-main">
-            <header class="admin-topbar">
-                <h2>Security & Activity Audit Trail Logs</h2>
-                <div class="admin-profile">
-                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
-                    <span class="badge badge-success">Association Admin</span>
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f8fafc]">
+            <header class="bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                <h2 class="text-xl font-bold font-[Outfit] text-gray-800">Security & Activity Audit Trail Logs</h2>
+                <div class="flex items-center gap-3">
+                    <span id="admin-display-name" class="font-semibold text-gray-700 text-sm">Loading...</span>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">Association Admin</span>
                 </div>
             </header>
 
-            <div class="admin-container">
+            <div class="flex-1 overflow-y-auto p-8">
                 <!-- Filters panel -->
-                <div class="card glass" style="padding: 20px; margin-bottom: 25px;">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="audit-user-filter">Filter by User / Name</label>
-                            <input type="text" id="audit-user-filter" placeholder="e.g. admin or Grace" oninput="AdminAudit.loadLogs()">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="space-y-1.5">
+                            <label for="audit-user-filter" class="block text-sm font-medium text-gray-700">Filter by User / Name</label>
+                            <input type="text" id="audit-user-filter" placeholder="e.g. admin or Grace" oninput="AdminAudit.loadLogs()" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm bg-gray-50/50">
                         </div>
-                        <div class="form-group">
-                            <label for="audit-action-filter">Filter by Action</label>
-                            <select id="audit-action-filter" onchange="AdminAudit.loadLogs()">
+                        <div class="space-y-1.5">
+                            <label for="audit-action-filter" class="block text-sm font-medium text-gray-700">Filter by Action</label>
+                            <select id="audit-action-filter" onchange="AdminAudit.loadLogs()" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm bg-gray-50/50 appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%207.5L10%2012.5L15%207.5%22%20stroke%3D%22%236B7280%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[length:20px_20px] bg-no-repeat bg-[position:right_10px_center]">
                                 <option value="">All Operations</option>
                                 <option value="Login">Login</option>
                                 <option value="Logout">Logout</option>
@@ -65,34 +68,34 @@
                                 <option value="Reject Payment">Reject Payment</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label for="audit-from-date">From Date</label>
-                            <input type="date" id="audit-from-date" onchange="AdminAudit.loadLogs()">
+                        <div class="space-y-1.5">
+                            <label for="audit-from-date" class="block text-sm font-medium text-gray-700">From Date</label>
+                            <input type="date" id="audit-from-date" onchange="AdminAudit.loadLogs()" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm bg-gray-50/50">
                         </div>
-                        <div class="form-group">
-                            <label for="audit-to-date">To Date</label>
-                            <input type="date" id="audit-to-date" onchange="AdminAudit.loadLogs()">
+                        <div class="space-y-1.5">
+                            <label for="audit-to-date" class="block text-sm font-medium text-gray-700">To Date</label>
+                            <input type="date" id="audit-to-date" onchange="AdminAudit.loadLogs()" class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm bg-gray-50/50">
                         </div>
                     </div>
                 </div>
 
                 <!-- Logs Table -->
-                <div class="card glass" style="padding: 20px;">
-                    <div class="history-table-container">
-                        <table class="data-table">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr>
-                                    <th>Timestamp</th>
-                                    <th>User Type</th>
-                                    <th>Name</th>
-                                    <th>Action</th>
-                                    <th>Details</th>
-                                    <th>IP Address</th>
+                                <tr class="bg-gray-50 text-gray-600 text-sm border-b border-gray-200">
+                                    <th class="p-3 font-semibold rounded-tl-xl">Timestamp</th>
+                                    <th class="p-3 font-semibold">User Type</th>
+                                    <th class="p-3 font-semibold">Name</th>
+                                    <th class="p-3 font-semibold">Action</th>
+                                    <th class="p-3 font-semibold">Details</th>
+                                    <th class="p-3 font-semibold rounded-tr-xl">IP Address</th>
                                 </tr>
                             </thead>
-                            <tbody id="audit-logs-tbody">
+                            <tbody id="audit-logs-tbody" class="text-sm divide-y divide-gray-100">
                                 <tr>
-                                    <td colspan="6" class="center muted">Loading security audits log...</td>
+                                    <td colspan="6" class="p-4 text-center text-gray-500">Loading security audits log...</td>
                                 </tr>
                             </tbody>
                         </table>

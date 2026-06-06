@@ -4,134 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard - UNZAHSSA Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="dashboard-body">
-    <div class="dashboard-layout">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen">
+    <div class="min-h-screen flex flex-col">
         <!-- Top Navbar -->
-        <nav class="dashboard-navbar">
-            <div class="nav-brand">
-                <img src="/assets/logo.png" class="portal-logo" alt="Logo">
-                <div>
-                    <h3 class="portal-title">UNZAHSSA Portal</h3>
-                    <p class="nav-mode-indicator">Student Workspace</p>
+        <nav class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center gap-3">
+                        <img src="/assets/logo.png" class="portal-logo w-10 h-10 object-contain" alt="Logo">
+                        <div>
+                            <h3 class="portal-title text-lg font-bold text-gray-900 font-outfit leading-none">UNZAHSSA Portal</h3>
+                            <p class="text-xs text-blue-600 font-semibold tracking-wide uppercase mt-1">Student Workspace</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span id="user-display-name" class="text-sm font-medium text-gray-700 hidden sm:block">Loading student...</span>
+                        <button onclick="App.logout()" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gray-200 text-sm font-medium rounded-lg text-gray-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Logout
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="nav-user">
-                <span id="user-display-name" class="user-name-text">Loading student...</span>
-                <button onclick="App.logout()" class="btn btn-logout">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                    Logout
-                </button>
             </div>
         </nav>
 
-        <div class="dashboard-container">
+        <div class="flex-grow flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 gap-8">
             <!-- Sidebar Navigation -->
-            <aside class="dashboard-sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="/student/dashboard.html" class="active">
+            <aside class="w-64 flex-shrink-0 hidden md:block">
+                <nav class="space-y-1 mb-8">
+                    <a href="/student/dashboard.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl bg-blue-50 text-blue-700">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
                         Dashboard
-                    </a></li>
-                    <li><a href="/student/affiliations.html">
+                    </a>
+                    <a href="/student/affiliations.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                         My Affiliations
-                    </a></li>
-                    <li><a href="/student/forum.html">
+                    </a>
+                    <a href="/student/forum.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                         Student Forum
-                    </a></li>
-                    <li><a href="/student/queries.html">
+                    </a>
+                    <a href="/student/queries.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
                         Academics Query
-                    </a></li>
-                    <li><a href="/internship/">
+                    </a>
+                    <a href="/internship/" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                         Internship Sub-Portal
-                    </a></li>
-                </ul>
+                    </a>
+                </nav>
 
                 <!-- Publicity Contact Box -->
-                <div class="sidebar-contact-card glass">
-                    <h4>Publicity Team</h4>
-                    <p id="publicity-contact-text" class="contact-details">Loading contacts...</p>
+                <div class="bg-gradient-to-br from-blue-50 to-white p-5 rounded-xl border border-blue-100 shadow-sm">
+                    <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        Publicity Team
+                    </h4>
+                    <p id="publicity-contact-text" class="text-xs text-gray-600 leading-relaxed">Loading contacts...</p>
                 </div>
             </aside>
 
             <!-- Main Content Area -->
-            <main class="dashboard-main-content">
-                <div class="welcome-banner glass">
-                    <h1>Muli Shani, <span id="student-welcome-name">Student</span>!</h1>
-                    <p>Welcome to your UNZAHSSA portal dashboard. View latest news and easily manage your student profile below.</p>
+            <main class="flex-grow min-w-0">
+                <div class="bg-blue-600 text-white p-8 rounded-2xl shadow-sm mb-8 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl"></div>
+                    <div class="relative z-10">
+                        <h1 class="text-3xl font-bold font-outfit mb-2">Muli Shani, <span id="student-welcome-name">Student</span>!</h1>
+                        <p class="text-blue-100 max-w-2xl text-sm leading-relaxed">Welcome to your UNZAHSSA portal dashboard. View latest news and easily manage your student profile below.</p>
+                    </div>
                 </div>
 
-                <div class="dashboard-grid-two-col">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <!-- Left: Announcements Feed -->
-                    <div class="dashboard-section-card news-section">
-                        <h2 class="section-title">Latest Announcements</h2>
-                        <div id="news-feed-container" class="news-feed-list">
-                            <p class="muted">Loading announcements...</p>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col h-[600px]">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100 flex items-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                            Latest Announcements
+                        </h2>
+                        <div id="news-feed-container" class="flex-grow overflow-y-auto pr-2 space-y-4">
+                            <p class="text-gray-500 text-sm text-center py-8">Loading announcements...</p>
                         </div>
                     </div>
 
                     <!-- Right: Profile Settings -->
-                    <div class="dashboard-section-card profile-section">
-                        <h2 class="section-title">Update Student Details</h2>
-                        <form id="profile-update-form" class="dashboard-form">
-                            <div class="form-group">
-                                <label for="update_full_name">Full Name</label>
-                                <input type="text" id="update_full_name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="update_student_number">Computer Number (Non-Editable)</label>
-                                <input type="text" id="update_student_number" disabled>
-                            </div>
-                            <div class="form-group">
-                                <label for="update_year_of_study">Year of Study</label>
-                                <select id="update_year_of_study" required>
-                                    <option value="1st Year">1st Year</option>
-                                    <option value="2nd Year">2nd Year</option>
-                                    <option value="3rd Year">3rd Year</option>
-                                    <option value="4th Year">4th Year</option>
-                                    <option value="5th Year+">5th Year+</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="update_academic_programme">Academic Programme</label>
-                                <select id="update_academic_programme" required>
-                                    <option value="Bachelor of Arts in Development Studies">Bachelor of Arts in Development Studies</option>
-                                    <option value="Bachelor of Arts in French Studies">Bachelor of Arts in French Studies</option>
-                                    <option value="Bachelor of Arts in Gender Studies">Bachelor of Arts in Gender Studies</option>
-                                    <option value="Bachelor of Arts in Heritage Studies">Bachelor of Arts in Heritage Studies</option>
-                                    <option value="Bachelor of Arts in History">Bachelor of Arts in History</option>
-                                    <option value="Bachelor of Arts in Library and Information Science">Bachelor of Arts in Library and Information Science</option>
-                                    <option value="Bachelor of Arts in Linguistics">Bachelor of Arts in Linguistics</option>
-                                    <option value="Bachelor of Arts in Literature and Languages">Bachelor of Arts in Literature and Languages</option>
-                                    <option value="Bachelor of Arts in Mass Communication">Bachelor of Arts in Mass Communication</option>
-                                    <option value="Bachelor of Arts in Philosophy">Bachelor of Arts in Philosophy</option>
-                                    <option value="Bachelor of Arts in Political Science">Bachelor of Arts in Political Science</option>
-                                    <option value="Bachelor of Arts in Population Studies">Bachelor of Arts in Population Studies</option>
-                                    <option value="Bachelor of Arts in Psychology">Bachelor of Arts in Psychology</option>
-                                    <option value="Bachelor of Arts in Public Administration">Bachelor of Arts in Public Administration</option>
-                                    <option value="Bachelor of Arts in Religious Studies">Bachelor of Arts in Religious Studies</option>
-                                    <option value="Bachelor of Arts in Social Work">Bachelor of Arts in Social Work</option>
-                                    <option value="Bachelor of Arts in Sociology">Bachelor of Arts in Sociology</option>
-                                    <option value="Bachelor of Arts in Special Education">Bachelor of Arts in Special Education</option>
-                                    <option value="Bachelor of Social Work">Bachelor of Social Work</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="update_email">Email Address</label>
-                                <input type="email" id="update_email">
-                            </div>
-                            <div class="form-group">
-                                <label for="update_phone">Phone Number</label>
-                                <input type="tel" id="update_phone">
-                            </div>
-                            <button type="submit" class="btn btn-primary">Save Changes</button>
-                        </form>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col h-[600px]">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100 flex items-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            Update Student Details
+                        </h2>
+                        <div class="flex-grow overflow-y-auto pr-2">
+                            <form id="profile-update-form" class="space-y-4">
+                                <div>
+                                    <label for="update_full_name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="update_full_name" required class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                                </div>
+                                <div>
+                                    <label for="update_student_number" class="block text-sm font-medium text-gray-700 mb-1">Computer Number (Non-Editable)</label>
+                                    <input type="text" id="update_student_number" disabled class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed text-sm">
+                                </div>
+                                <div>
+                                    <label for="update_year_of_study" class="block text-sm font-medium text-gray-700 mb-1">Year of Study</label>
+                                    <select id="update_year_of_study" required class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm appearance-none bg-white">
+                                        <option value="1st Year">1st Year</option>
+                                        <option value="2nd Year">2nd Year</option>
+                                        <option value="3rd Year">3rd Year</option>
+                                        <option value="4th Year">4th Year</option>
+                                        <option value="5th Year+">5th Year+</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="update_academic_programme" class="block text-sm font-medium text-gray-700 mb-1">Academic Programme</label>
+                                    <select id="update_academic_programme" required class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm appearance-none bg-white">
+                                        <option value="Bachelor of Arts in Development Studies">Bachelor of Arts in Development Studies</option>
+                                        <option value="Bachelor of Arts in French Studies">Bachelor of Arts in French Studies</option>
+                                        <option value="Bachelor of Arts in Gender Studies">Bachelor of Arts in Gender Studies</option>
+                                        <option value="Bachelor of Arts in Heritage Studies">Bachelor of Arts in Heritage Studies</option>
+                                        <option value="Bachelor of Arts in History">Bachelor of Arts in History</option>
+                                        <option value="Bachelor of Arts in Library and Information Science">Bachelor of Arts in Library and Information Science</option>
+                                        <option value="Bachelor of Arts in Linguistics">Bachelor of Arts in Linguistics</option>
+                                        <option value="Bachelor of Arts in Literature and Languages">Bachelor of Arts in Literature and Languages</option>
+                                        <option value="Bachelor of Arts in Mass Communication">Bachelor of Arts in Mass Communication</option>
+                                        <option value="Bachelor of Arts in Philosophy">Bachelor of Arts in Philosophy</option>
+                                        <option value="Bachelor of Arts in Political Science">Bachelor of Arts in Political Science</option>
+                                        <option value="Bachelor of Arts in Population Studies">Bachelor of Arts in Population Studies</option>
+                                        <option value="Bachelor of Arts in Psychology">Bachelor of Arts in Psychology</option>
+                                        <option value="Bachelor of Arts in Public Administration">Bachelor of Arts in Public Administration</option>
+                                        <option value="Bachelor of Arts in Religious Studies">Bachelor of Arts in Religious Studies</option>
+                                        <option value="Bachelor of Arts in Social Work">Bachelor of Arts in Social Work</option>
+                                        <option value="Bachelor of Arts in Sociology">Bachelor of Arts in Sociology</option>
+                                        <option value="Bachelor of Arts in Special Education">Bachelor of Arts in Special Education</option>
+                                        <option value="Bachelor of Social Work">Bachelor of Social Work</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="update_email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                    <input type="email" id="update_email" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                                </div>
+                                <div class="mb-6">
+                                    <label for="update_phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                    <input type="tel" id="update_phone" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                                </div>
+                                <button type="submit" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-colors text-sm">Save Changes</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </main>

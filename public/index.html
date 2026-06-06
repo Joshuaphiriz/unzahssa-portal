@@ -4,85 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UNZAHSSA Student Union Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="landing-body">
-    <div class="landing-container">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex flex-col">
         <!-- Header -->
-        <header class="landing-header">
-            <div class="header-logo-container">
-                <img src="/assets/logo.png" class="portal-logo" alt="UNZAHSSA Crest">
+        <header class="flex justify-between items-center py-6">
+            <div class="flex items-center gap-4">
+                <img src="/assets/logo.png" class="portal-logo w-14 h-14 object-contain" alt="UNZAHSSA Crest">
                 <div>
-                    <h2 class="association-abbr">UNZAHSSA</h2>
-                    <p class="association-sub">Student Portal</p>
+                    <h2 class="association-abbr text-2xl font-bold text-gray-900 leading-tight font-outfit">UNZAHSSA</h2>
+                    <p class="association-sub text-sm text-gray-500 font-medium tracking-wide uppercase">Student Portal</p>
                 </div>
             </div>
-            <a href="/admin/login.html" class="admin-login-link">
+            <a href="/admin/login.html" class="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-blue-600 transition-colors bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-100">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                 Admin Login
             </a>
         </header>
 
         <!-- Main Hero -->
-        <main class="landing-main">
-            <div class="hero-badge">
-                <span class="badge-dot"></span> University of Zambia • Humanities & Social Sciences
+        <main class="py-16 sm:py-24 text-center flex-grow flex flex-col justify-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-xs sm:text-sm font-semibold mb-8 shadow-sm border border-blue-100 mx-auto">
+                <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span> University of Zambia • Humanities & Social Sciences
             </div>
-            <h1 class="hero-title portal-title">UNZAHSSA Student Portal</h1>
-            <p class="hero-subtitle portal-tagline">Access association activities, affiliations, academic queries, and the internship sub-portal — all in one unified platform.</p>
+            <h1 class="portal-title text-5xl sm:text-7xl font-extrabold text-gray-900 tracking-tight mb-6 font-outfit">UNZAHSSA Student Portal</h1>
+            <p class="portal-tagline text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed">Access association activities, affiliations, academic queries, and the internship sub-portal — all in one unified platform.</p>
 
-            <div class="hero-ctas">
-                <a href="/login.html" class="btn btn-primary btn-large">Enter Student Portal &rarr;</a>
-                <a href="/internship/" class="btn btn-secondary btn-large">Go to Internship Portal</a>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-24">
+                <a href="/login.html" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-sm hover:shadow-md transition-all font-semibold text-lg text-center">Enter Student Portal &rarr;</a>
+                <a href="/internship/" class="w-full sm:w-auto px-8 py-4 bg-white border border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-gray-700 rounded-xl shadow-sm hover:shadow-md transition-all font-semibold text-lg text-center">Go to Internship Portal</a>
             </div>
 
             <!-- Features Grid -->
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left max-w-6xl mx-auto w-full">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-100 transition-all group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                     </div>
-                    <h3>My Dashboard</h3>
-                    <p>Keep up with official announcements, events, and bulletins posted by the Publicity Secretary.</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-outfit">My Dashboard</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Keep up with official announcements, events, and bulletins posted by the Publicity Secretary.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-purple-100 transition-all group">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                     </div>
-                    <h3>Student Forum</h3>
-                    <p>Interact with fellow Humanities and Social Sciences students in a respectful discussion community.</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-outfit">Student Forum</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Interact with fellow Humanities and Social Sciences students in a respectful discussion community.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-dasharray="none"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-green-100 transition-all group">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-dasharray="none"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                     </div>
-                    <h3>My Affiliations</h3>
-                    <p>Submit affiliation fees via mobile money, verify your status, and download receipt PDFs instantly.</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-outfit">My Affiliations</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Submit affiliation fees via mobile money, verify your status, and download receipt PDFs instantly.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-red-100 transition-all group">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                     </div>
-                    <h3>Academics Query</h3>
-                    <p>Open direct messaging threads with the Academic Secretary to resolve academic grievances.</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-outfit">Academics Query</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Open direct messaging threads with the Academic Secretary to resolve academic grievances.</p>
                 </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-yellow-100 transition-all group lg:col-span-2">
+                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-600 group-hover:text-white transition-colors">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                     </div>
-                    <h3>Internship Sub-Portal</h3>
-                    <p>Build formatted CVs, generate tailored application letters, and upload credentials safely.</p>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-outfit">Internship Sub-Portal</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Build formatted CVs, generate tailored application letters, and upload credentials safely.</p>
                 </div>
             </div>
         </main>
 
         <!-- Footer -->
-        <footer class="landing-footer">
+        <footer class="py-8 text-center text-gray-500 text-sm mt-auto">
             <p>&copy; 2026 UNZAHSSA. All rights reserved.</p>
         </footer>
     </div>

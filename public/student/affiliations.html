@@ -4,137 +4,168 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Affiliations - UNZAHSSA Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="dashboard-body">
-    <div class="dashboard-layout">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen">
+    <div class="min-h-screen flex flex-col">
         <!-- Top Navbar -->
-        <nav class="dashboard-navbar">
-            <div class="nav-brand">
-                <img src="/assets/logo.png" class="portal-logo" alt="Logo">
-                <div>
-                    <h3 class="portal-title">UNZAHSSA Portal</h3>
-                    <p class="nav-mode-indicator">Membership & Affiliation</p>
+        <nav class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center gap-3">
+                        <img src="/assets/logo.png" class="portal-logo w-10 h-10 object-contain" alt="Logo">
+                        <div>
+                            <h3 class="portal-title text-lg font-bold text-gray-900 font-outfit leading-none">UNZAHSSA Portal</h3>
+                            <p class="text-xs text-blue-600 font-semibold tracking-wide uppercase mt-1">Membership & Affiliation</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span id="user-display-name" class="text-sm font-medium text-gray-700 hidden sm:block">Loading student...</span>
+                        <button onclick="App.logout()" class="inline-flex items-center gap-2 px-3 py-1.5 border border-gray-200 text-sm font-medium rounded-lg text-gray-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Logout
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="nav-user">
-                <span id="user-display-name" class="user-name-text">Loading student...</span>
-                <button onclick="App.logout()" class="btn btn-logout">Logout</button>
             </div>
         </nav>
 
-        <div class="dashboard-container">
+        <div class="flex-grow flex max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 gap-8">
             <!-- Sidebar Navigation -->
-            <aside class="dashboard-sidebar">
-                <ul class="sidebar-menu">
-                    <li><a href="/student/dashboard.html">
+            <aside class="w-64 flex-shrink-0 hidden md:block">
+                <nav class="space-y-1 mb-8">
+                    <a href="/student/dashboard.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
                         Dashboard
-                    </a></li>
-                    <li><a href="/student/affiliations.html" class="active">
+                    </a>
+                    <a href="/student/affiliations.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl bg-blue-50 text-blue-700 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                         My Affiliations
-                    </a></li>
-                    <li><a href="/student/forum.html">
+                    </a>
+                    <a href="/student/forum.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                         Student Forum
-                    </a></li>
-                    <li><a href="/student/queries.html">
+                    </a>
+                    <a href="/student/queries.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
                         Academics Query
-                    </a></li>
-                    <li><a href="/internship/">
+                    </a>
+                    <a href="/internship/" class="flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                         Internship Sub-Portal
-                    </a></li>
-                </ul>
+                    </a>
+                </nav>
 
-                <div class="sidebar-contact-card glass">
-                    <h4>Finance Team</h4>
-                    <p id="finance-contact-text" class="contact-details">Loading Finance Secretary info...</p>
+                <div class="bg-gradient-to-br from-green-50 to-white p-5 rounded-xl border border-green-100 shadow-sm">
+                    <h4 class="text-sm font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-green-500"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Finance Team
+                    </h4>
+                    <p id="finance-contact-text" class="text-xs text-gray-600 leading-relaxed">Loading Finance Secretary info...</p>
                 </div>
             </aside>
 
             <!-- Main Affiliation Workspace -->
-            <main class="dashboard-main-content">
-                <h1>My Association Affiliation</h1>
-                <p class="muted">Manage your membership status, submit subscription fees, and download official receipts.</p>
+            <main class="flex-grow min-w-0">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold font-outfit text-gray-900 mb-2">My Association Affiliation</h1>
+                    <p class="text-gray-500 text-sm">Manage your membership status, submit subscription fees, and download official receipts.</p>
+                </div>
 
                 <!-- Affiliation Status Alert -->
-                <div id="affiliation-status-banner" class="status-banner inactive">
-                    <div class="status-header">
-                        <span class="status-badge-title">Membership Status:</span>
-                        <span id="affiliation-status-value" class="badge">Checking...</span>
+                <div id="affiliation-status-banner" class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-gray-700 uppercase tracking-wide">Membership Status:</span>
+                        <span id="affiliation-status-value" class="px-3 py-1 rounded-full text-sm font-bold bg-gray-100 text-gray-600">Checking...</span>
                     </div>
-                    <div id="affiliation-number-row" class="status-detail hide">
-                        <strong>Member Number:</strong> <span id="affiliation-number-value">None</span>
+                    <div id="affiliation-number-row" class="hidden text-sm">
+                        <strong class="text-gray-700">Member Number:</strong> <span id="affiliation-number-value" class="font-mono text-blue-600 bg-blue-50 px-2 py-1 rounded-md ml-1">None</span>
                     </div>
                 </div>
 
-                <div class="dashboard-grid-two-col">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <!-- Left: Payment Submission Form -->
-                    <div class="dashboard-section-card glass">
-                        <h2 class="section-title">Renew / Purchase Affiliation</h2>
-                        <p class="section-desc">Choose your mobile money method, send the fee, and enter the transaction reference details.</p>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h2 class="text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Renew / Purchase Affiliation
+                        </h2>
+                        <p class="text-gray-500 text-sm mb-6 pb-4 border-b border-gray-100">Choose your mobile money method, send the fee, and enter the transaction reference details.</p>
 
-                        <div class="fee-display-card">
-                            <span class="fee-label">Affiliation Fee:</span>
-                            <span id="affiliation-fee-value" class="fee-amount">ZMW --.--</span>
+                        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex justify-between items-center mb-6">
+                            <span class="text-sm font-bold text-blue-800">Affiliation Fee:</span>
+                            <span id="affiliation-fee-value" class="text-2xl font-bold text-blue-600 font-outfit">ZMW --.--</span>
                         </div>
 
-                        <form id="affiliation-payment-form" class="dashboard-form" style="margin-top: 20px;">
-                            <div class="form-group">
-                                <label>1. Select Mobile Money Network</label>
-                                <div class="momo-selector">
-                                    <label class="momo-option">
-                                        <input type="radio" name="payment_method" value="airtel" required checked>
-                                        <div class="momo-design airtel">Airtel Money</div>
+                        <form id="affiliation-payment-form" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">1. Select Mobile Money Network</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <label class="cursor-pointer relative">
+                                        <input type="radio" name="payment_method" value="airtel" required checked class="peer sr-only">
+                                        <div class="text-center px-2 py-3 border-2 border-gray-200 rounded-xl peer-checked:border-red-500 peer-checked:bg-red-50 transition-all font-semibold text-sm text-gray-700 peer-checked:text-red-700">Airtel</div>
                                     </label>
-                                    <label class="momo-option">
-                                        <input type="radio" name="payment_method" value="mtn" required>
-                                        <div class="momo-design mtn">MTN MoMo</div>
+                                    <label class="cursor-pointer relative">
+                                        <input type="radio" name="payment_method" value="mtn" required class="peer sr-only">
+                                        <div class="text-center px-2 py-3 border-2 border-gray-200 rounded-xl peer-checked:border-yellow-500 peer-checked:bg-yellow-50 transition-all font-semibold text-sm text-gray-700 peer-checked:text-yellow-700">MTN</div>
                                     </label>
-                                    <label class="momo-option">
-                                        <input type="radio" name="payment_method" value="zamtel" required>
-                                        <div class="momo-design zamtel">Zamtel Kwacha</div>
+                                    <label class="cursor-pointer relative">
+                                        <input type="radio" name="payment_method" value="zamtel" required class="peer sr-only">
+                                        <div class="text-center px-2 py-3 border-2 border-gray-200 rounded-xl peer-checked:border-green-500 peer-checked:bg-green-50 transition-all font-semibold text-sm text-gray-700 peer-checked:text-green-700">Zamtel</div>
                                     </label>
                                 </div>
                             </div>
 
-                            <!-- Network instructions card (updated by JS) -->
-                            <div class="instructions-box glass">
-                                <strong>Payment Number:</strong> <span id="momo-payment-number">Loading...</span><br>
-                                <p id="momo-instructions-text" style="margin-top: 5px; font-size: 0.9em;"></p>
+                            <!-- Network instructions card -->
+                            <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 text-sm">
+                                <strong class="text-gray-900">Payment Number:</strong> <span id="momo-payment-number" class="font-mono bg-white px-2 py-1 rounded border border-gray-200 ml-1">Loading...</span><br>
+                                <p id="momo-instructions-text" class="mt-2 text-gray-600 leading-relaxed"></p>
                             </div>
 
-                            <div class="form-group" style="margin-top: 15px;">
-                                <label for="transaction_reference">2. Enter Transaction Reference / Receipt ID *</label>
-                                <input type="text" id="transaction_reference" placeholder="e.g. MP240605.1234.X4567" required>
-                                <small class="muted">Ensure this matches the reference text in the message from your network provider exactly.</small>
+                            <div>
+                                <label for="transaction_reference" class="block text-sm font-bold text-gray-900 mb-1">2. Enter Transaction Reference / Receipt ID *</label>
+                                <input type="text" id="transaction_reference" placeholder="e.g. MP240605.1234.X4567" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-mono mb-2">
+                                <small class="text-gray-500 text-xs">Ensure this matches the reference text in the message from your network provider exactly.</small>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-block">Submit Reference for Verification</button>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">Submit Reference for Verification</button>
                         </form>
                     </div>
 
                     <!-- Right: Payment Logs History -->
-                    <div class="dashboard-section-card glass">
-                        <h2 class="section-title">Reference Submission History</h2>
-                        <div class="history-table-container">
-                            <table class="data-table">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4 pb-4 border-b border-gray-100 flex items-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            Reference Submission History
+                        </h2>
+                        <div class="overflow-x-auto flex-grow">
+                            <table class="w-full text-left border-collapse text-sm">
                                 <thead>
-                                    <tr>
-                                        <th>Date</th>
-                                        <th>Reference</th>
-                                        <th>Amount</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
+                                    <tr class="bg-gray-50 border-b border-gray-200">
+                                        <th class="p-3 font-semibold text-gray-700 rounded-tl-lg">Date</th>
+                                        <th class="p-3 font-semibold text-gray-700">Reference</th>
+                                        <th class="p-3 font-semibold text-gray-700">Amount</th>
+                                        <th class="p-3 font-semibold text-gray-700">Status</th>
+                                        <th class="p-3 font-semibold text-gray-700 rounded-tr-lg">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody id="payments-history-body">
+                                <tbody id="payments-history-body" class="divide-y divide-gray-100">
                                     <tr>
-                                        <td colspan="5" class="center muted">Loading submission records...</td>
+                                        <td colspan="5" class="p-4 text-center text-gray-500 italic">Loading submission records...</td>
                                     </tr>
                                 </tbody>
                             </table>

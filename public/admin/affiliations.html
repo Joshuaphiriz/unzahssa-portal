@@ -4,84 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Affiliation Approvals - UNZAHSSA Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-    <div class="admin-layout">
+<body class="bg-gray-50 font-[Inter] text-gray-800 flex h-screen overflow-hidden">
+    <div class="flex w-full h-full relative">
         <!-- Sidebar -->
-        <aside class="admin-sidebar">
+        <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between shadow-sm flex-shrink-0 z-10">
             <div>
-                <div class="admin-brand">
-                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                <div class="p-6 flex items-center gap-3 border-b border-gray-50">
+                    <img src="/assets/logo.png" class="portal-logo w-9 h-9 rounded-xl shadow-sm" alt="Logo">
                     <div>
-                        <h2>UNZAHSSA</h2>
-                        <p>Admin Center</p>
+                        <h2 class="font-[Outfit] font-bold text-gray-900 leading-tight">UNZAHSSA</h2>
+                        <p class="text-xs text-gray-500 font-medium">Admin Center</p>
                     </div>
                 </div>
-                <ul class="admin-menu">
-                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
-                    <li><a href="/admin/students.html">Student Registry</a></li>
-                    <li><a href="/admin/affiliations.html" class="active">Affiliations Queue</a></li>
-                    <li><a href="/admin/queries.html">Queries Reply Desk</a></li>
-                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
-                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
-                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                <ul class="p-4 space-y-1.5 overflow-y-auto">
+                    <li><a href="/admin/dashboard.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📊</span> Dashboard</a></li>
+                    <li><a href="/admin/students.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">🎓</span> Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html" class="flex items-center px-4 py-2.5 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm transition-all shadow-sm"><span class="mr-3 opacity-70">💳</span> Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">💬</span> Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📈</span> Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">🛡️</span> System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">⚙️</span> Portal Settings</a></li>
                 </ul>
             </div>
-            <div class="admin-sidebar-footer">
-                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            <div class="p-4 border-t border-gray-50">
+                <button onclick="App.logout()" class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all shadow-sm">
+                    <span class="mr-2">🚪</span> Logout
+                </button>
             </div>
         </aside>
 
         <!-- Main Workspace -->
-        <main class="admin-main">
-            <header class="admin-topbar">
-                <h2>Affiliations & Mobile Money Verification</h2>
-                <div class="admin-profile">
-                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
-                    <span class="badge badge-success">Association Admin</span>
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f8fafc]">
+            <header class="bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                <h2 class="text-xl font-bold font-[Outfit] text-gray-800">Affiliations & Mobile Money Verification</h2>
+                <div class="flex items-center gap-3">
+                    <span id="admin-display-name" class="font-semibold text-gray-700 text-sm">Loading...</span>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">Association Admin</span>
                 </div>
             </header>
 
-            <div class="admin-container">
+            <div class="flex-1 overflow-y-auto p-8">
                 <!-- Tabs navigation -->
-                <div class="settings-tabs-row">
-                    <button id="tab-pending-btn" onclick="AdminAffiliations.switchView('pending')" class="settings-tab-btn active">Pending Approval</button>
-                    <button id="tab-all-btn" onclick="AdminAffiliations.switchView('all')" class="settings-tab-btn">All Submissions</button>
+                <div class="flex gap-2 mb-6 border-b border-gray-200 pb-2">
+                    <button id="tab-pending-btn" onclick="AdminAffiliations.switchView('pending')" class="px-5 py-2 text-sm font-medium rounded-xl transition-all bg-blue-600 text-white shadow-sm">Pending Approval</button>
+                    <button id="tab-all-btn" onclick="AdminAffiliations.switchView('all')" class="px-5 py-2 text-sm font-medium rounded-xl transition-all text-gray-600 hover:bg-gray-100">All Submissions</button>
                 </div>
 
                 <!-- Main View area -->
                 <div id="pending-approvals-view">
-                    <h2 class="section-title">Pending Payment Validations</h2>
-                    <p class="muted" style="margin-bottom: 20px;">Review transaction IDs against your Mobile Money statement, and click Approve to generate membership credentials.</p>
+                    <h2 class="text-lg font-bold font-[Outfit] text-gray-900 mb-1">Pending Payment Validations</h2>
+                    <p class="text-sm text-gray-500 mb-6">Review transaction IDs against your Mobile Money statement, and click Approve to generate membership credentials.</p>
                     
-                    <div id="pending-cards-container" class="dashboard-grid-two-col">
-                        <p class="muted">Loading pending references queue...</p>
+                    <div id="pending-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <p class="text-sm text-gray-500 col-span-full">Loading pending references queue...</p>
                     </div>
                 </div>
 
-                <div id="all-submissions-view" class="hide">
-                    <h2 class="section-title">Affiliation Reference Logs</h2>
-                    <div class="card glass" style="padding: 20px;">
-                        <div class="history-table-container">
-                            <table class="data-table">
+                <div id="all-submissions-view" class="hidden">
+                    <h2 class="text-lg font-bold font-[Outfit] text-gray-900 mb-4">Affiliation Reference Logs</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr>
-                                        <th>Date Submitted</th>
-                                        <th>Student Name</th>
-                                        <th>Student No.</th>
-                                        <th>Provider</th>
-                                        <th>Reference ID</th>
-                                        <th>Amount</th>
-                                        <th>Status</th>
-                                        <th>Verified By</th>
+                                    <tr class="bg-gray-50 text-gray-600 text-sm border-b border-gray-200">
+                                        <th class="p-3 font-semibold rounded-tl-xl">Date Submitted</th>
+                                        <th class="p-3 font-semibold">Student Name</th>
+                                        <th class="p-3 font-semibold">Student No.</th>
+                                        <th class="p-3 font-semibold">Provider</th>
+                                        <th class="p-3 font-semibold">Reference ID</th>
+                                        <th class="p-3 font-semibold">Amount</th>
+                                        <th class="p-3 font-semibold">Status</th>
+                                        <th class="p-3 font-semibold rounded-tr-xl">Verified By</th>
                                     </tr>
                                 </thead>
-                                <tbody id="all-affiliations-tbody">
+                                <tbody id="all-affiliations-tbody" class="text-sm divide-y divide-gray-100">
                                     <tr>
-                                        <td colspan="8" class="center muted">Loading transactions database...</td>
+                                        <td colspan="8" class="p-4 text-center text-gray-500">Loading transactions database...</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -93,21 +96,26 @@
     </div>
 
     <!-- Reject notes Modal -->
-    <div id="reject-note-modal" class="modal">
-        <div class="modal-content glass" style="max-width: 450px;">
-            <div class="modal-header">
-                <h2>Reject Transaction Reference</h2>
-                <span onclick="AdminAffiliations.closeRejectModal()" class="close-modal-btn">&times;</span>
+    <div id="reject-note-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 w-full max-w-md overflow-hidden transform transition-all">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+                <h2 class="text-lg font-bold font-[Outfit] text-gray-900">Reject Transaction Reference</h2>
+                <button onclick="AdminAffiliations.closeRejectModal()" class="text-gray-400 hover:text-gray-600 transition-colors text-2xl leading-none">&times;</button>
             </div>
-            <form id="reject-payment-form" style="padding: 15px 0;">
-                <div class="form-group">
-                    <label for="reject-notes">Reason for rejection *</label>
-                    <textarea id="reject-notes" rows="4" placeholder="e.g. Transaction ID not found on Airtel statement." required></textarea>
+            <form id="reject-payment-form" class="p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <label for="reject-notes" class="block text-sm font-medium text-gray-700">Reason for rejection <span class="text-red-500">*</span></label>
+                    <textarea id="reject-notes" rows="4" placeholder="e.g. Transaction ID not found on Airtel statement." required class="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors shadow-sm bg-gray-50/50"></textarea>
                 </div>
-                <button type="submit" class="btn btn-danger btn-block">Confirm Rejection</button>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 px-4 rounded-xl shadow-sm transition-all hover:shadow-md">Confirm Rejection</button>
             </form>
         </div>
     </div>
+
+    <!-- Required for dynamic styling matching previous structure if needed -->
+    <style>
+        .hide { display: none !important; }
+    </style>
 
     <script src="/js/app.js"></script>
     <script src="/js/admin.js"></script>

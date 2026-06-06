@@ -4,67 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Queries Desk - UNZAHSSA Admin Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
-    <div class="admin-layout">
+<body class="bg-gray-50 font-[Inter] text-gray-800 flex h-screen overflow-hidden">
+    <div class="flex w-full h-full relative">
         <!-- Sidebar -->
-        <aside class="admin-sidebar">
+        <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between shadow-sm flex-shrink-0 z-10">
             <div>
-                <div class="admin-brand">
-                    <img src="/assets/logo.png" class="portal-logo" alt="Logo" style="width: 32px; height: 32px;">
+                <div class="p-6 flex items-center gap-3 border-b border-gray-50">
+                    <img src="/assets/logo.png" class="portal-logo w-9 h-9 rounded-xl shadow-sm" alt="Logo">
                     <div>
-                        <h2>UNZAHSSA</h2>
-                        <p>Admin Center</p>
+                        <h2 class="font-[Outfit] font-bold text-gray-900 leading-tight">UNZAHSSA</h2>
+                        <p class="text-xs text-gray-500 font-medium">Admin Center</p>
                     </div>
                 </div>
-                <ul class="admin-menu">
-                    <li><a href="/admin/dashboard.html">Dashboard</a></li>
-                    <li><a href="/admin/students.html">Student Registry</a></li>
-                    <li><a href="/admin/affiliations.html">Affiliations Queue</a></li>
-                    <li><a href="/admin/queries.html" class="active">Queries Reply Desk</a></li>
-                    <li><a href="/admin/analytics.html">Analytics & Reports</a></li>
-                    <li><a href="/admin/audit.html">System Audit Logs</a></li>
-                    <li><a href="/admin/settings.html">Portal Settings</a></li>
+                <ul class="p-4 space-y-1.5 overflow-y-auto">
+                    <li><a href="/admin/dashboard.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📊</span> Dashboard</a></li>
+                    <li><a href="/admin/students.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">🎓</span> Student Registry</a></li>
+                    <li><a href="/admin/affiliations.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">💳</span> Affiliations Queue</a></li>
+                    <li><a href="/admin/queries.html" class="flex items-center px-4 py-2.5 bg-blue-50 text-blue-700 rounded-xl font-medium text-sm transition-all shadow-sm"><span class="mr-3 opacity-70">💬</span> Queries Reply Desk</a></li>
+                    <li><a href="/admin/analytics.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">📈</span> Analytics & Reports</a></li>
+                    <li><a href="/admin/audit.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">🛡️</span> System Audit Logs</a></li>
+                    <li><a href="/admin/settings.html" class="flex items-center px-4 py-2.5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl font-medium text-sm transition-all"><span class="mr-3 opacity-70">⚙️</span> Portal Settings</a></li>
                 </ul>
             </div>
-            <div class="admin-sidebar-footer">
-                <button onclick="App.logout()" class="btn btn-logout btn-block">Logout</button>
+            <div class="p-4 border-t border-gray-50">
+                <button onclick="App.logout()" class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all shadow-sm">
+                    <span class="mr-2">🚪</span> Logout
+                </button>
             </div>
         </aside>
 
         <!-- Main Workspace -->
-        <main class="admin-main">
-            <header class="admin-topbar">
-                <h2>Student Grievance & Academic Queries Reply Desk</h2>
-                <div class="admin-profile">
-                    <span id="admin-display-name" style="font-weight:600;">Loading...</span>
-                    <span class="badge badge-success">Association Admin</span>
+        <main class="flex-1 flex flex-col overflow-hidden bg-[#f8fafc]">
+            <header class="bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                <h2 class="text-xl font-bold font-[Outfit] text-gray-800">Student Grievance & Academic Queries Reply Desk</h2>
+                <div class="flex items-center gap-3">
+                    <span id="admin-display-name" class="font-semibold text-gray-700 text-sm">Loading...</span>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">Association Admin</span>
                 </div>
             </header>
 
-            <div class="admin-container">
-                <div class="forum-workspace-grid">
+            <div class="flex-1 overflow-y-auto p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-6 h-full">
                     <!-- Left: Grievance tickets list -->
-                    <div class="posts-list-card glass">
-                        <div class="settings-tabs-row" style="margin-bottom: 15px;">
-                            <button id="filter-all-btn" onclick="AdminQueries.setFilter('')" class="settings-tab-btn active">All Tickets</button>
-                            <button id="filter-pending-btn" onclick="AdminQueries.setFilter('pending')" class="settings-tab-btn">Pending</button>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col h-full max-h-[calc(100vh-140px)]">
+                        <div class="flex gap-2 mb-4 border-b border-gray-100 pb-2 flex-shrink-0">
+                            <button id="filter-all-btn" onclick="AdminQueries.setFilter('')" class="px-4 py-1.5 text-xs font-medium rounded-xl transition-all bg-blue-600 text-white shadow-sm flex-1">All Tickets</button>
+                            <button id="filter-pending-btn" onclick="AdminQueries.setFilter('pending')" class="px-4 py-1.5 text-xs font-medium rounded-xl transition-all text-gray-600 hover:bg-gray-100 flex-1">Pending</button>
                         </div>
-                        <div id="admin-queries-container" class="queries-list-flow">
-                            <p class="muted">Loading query tickets database...</p>
+                        <div id="admin-queries-container" class="flex-1 overflow-y-auto space-y-3 pr-2">
+                            <p class="text-sm text-gray-500 text-center py-4">Loading query tickets database...</p>
                         </div>
                     </div>
 
                     <!-- Right: Thread detail message workspace -->
-                    <div id="admin-query-detail-pane" class="thread-detail-card glass inactive">
-                        <div class="select-thread-placeholder">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2 22L7 20.6622C8.47093 21.513 10.1786 22 12 22Z" stroke-width="2"/></svg>
-                            <p>Select a student grievance ticket to review message log and compose replies.</p>
+                    <div id="admin-query-detail-pane" class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col h-full max-h-[calc(100vh-140px)] relative">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 p-8 text-center bg-gray-50/50 rounded-xl" id="select-thread-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mb-4 text-gray-300"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2 22L7 20.6622C8.47093 21.513 10.1786 22 12 22Z" stroke-width="2"/></svg>
+                            <p class="text-sm font-medium">Select a student grievance ticket to review message log and compose replies.</p>
                         </div>
-                        <div id="admin-query-detail-wrapper" class="thread-content-wrapper hide">
+                        <div id="admin-query-detail-wrapper" class="flex flex-col h-full hidden">
                             <!-- Loaded dynamically -->
                         </div>
                     </div>
@@ -72,6 +75,14 @@
             </div>
         </main>
     </div>
+
+    <style>
+        .inactive #select-thread-placeholder { display: flex; }
+        .inactive #admin-query-detail-wrapper { display: none; }
+        #admin-query-detail-pane:not(.inactive) #select-thread-placeholder { display: none; }
+        #admin-query-detail-pane:not(.inactive) #admin-query-detail-wrapper { display: flex; }
+        .hide { display: none !important; }
+    </style>
 
     <script src="/js/app.js"></script>
     <script src="/js/admin.js"></script>

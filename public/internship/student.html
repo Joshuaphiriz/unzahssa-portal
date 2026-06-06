@@ -5,63 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Internship Wizard - UNZAHSSA</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/internship.css">
 </head>
-<body class="wizard-body">
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-orange-200 selection:text-orange-900 wizard-body">
     <!-- Topbar -->
-    <nav class="wizard-topbar">
-        <div class="header-left">
-            <span class="orange-circle-logo">🎓</span>
+    <nav class="flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200/60 shadow-sm sticky top-0 z-50 wizard-topbar">
+        <div class="flex items-center gap-4 header-left">
+            <span class="text-3xl orange-circle-logo">🎓</span>
             <div>
-                <h2 class="intern-header-title">Uncle Bob v2026</h2>
-                <p class="intern-header-sub">UNZAHSSA STUDENT PORTAL</p>
+                <h2 class="text-xl font-bold tracking-tight text-slate-900 font-outfit intern-header-title">Uncle Bob v2026</h2>
+                <p class="text-xs font-semibold text-orange-600 uppercase tracking-wider intern-header-sub">UNZAHSSA STUDENT PORTAL</p>
             </div>
         </div>
-        <a href="/" class="admin-login-btn">&larr; Home</a>
+        <a href="/" class="text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-colors admin-login-btn">&larr; Home</a>
     </nav>
 
-    <div class="wizard-container">
-        <h1 class="wizard-header-title">Student Internship Portal</h1>
-        <p class="wizard-subtitle">Complete all three sections to submit your internship application.</p>
+    <div class="max-w-6xl mx-auto px-4 py-8 wizard-container">
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-2 font-outfit wizard-header-title">Student Internship Portal</h1>
+        <p class="text-slate-500 mb-8 wizard-subtitle">Complete all three sections to submit your internship application.</p>
 
         <!-- Wizard Tabs Row -->
-        <div class="wizard-tabs-row">
-            <button id="tab-1-btn" onclick="InternshipWizard.switchTab(1)" class="wizard-tab-btn active">1. Register</button>
-            <button id="tab-2-btn" onclick="InternshipWizard.switchTab(2)" class="wizard-tab-btn locked" disabled>2. CV & Letter</button>
-            <button id="tab-3-btn" onclick="InternshipWizard.switchTab(3)" class="wizard-tab-btn locked" disabled>3. Documents</button>
+        <div class="flex gap-2 mb-8 bg-slate-200/50 p-1.5 rounded-2xl border border-slate-200/60 shadow-sm wizard-tabs-row">
+            <button id="tab-1-btn" onclick="InternshipWizard.switchTab(1)" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm transition-all bg-white text-slate-900 shadow-sm wizard-tab-btn active">1. Register</button>
+            <button id="tab-2-btn" onclick="InternshipWizard.switchTab(2)" class="flex-1 py-3 px-4 rounded-xl font-medium text-sm transition-all text-slate-400 hover:bg-slate-200/50 cursor-not-allowed wizard-tab-btn locked" disabled>2. CV & Letter</button>
+            <button id="tab-3-btn" onclick="InternshipWizard.switchTab(3)" class="flex-1 py-3 px-4 rounded-xl font-medium text-sm transition-all text-slate-400 hover:bg-slate-200/50 cursor-not-allowed wizard-tab-btn locked" disabled>3. Documents</button>
         </div>
 
         <!-- ================== STEP 1: REGISTER ================== -->
-        <div id="step-1-pane" class="wizard-step-pane">
+        <div id="step-1-pane" class="wizard-step-pane transition-opacity duration-300">
             <!-- Lookup card -->
-            <div class="lookup-card glass">
-                <h3>Returning Student? Look Up Your Record</h3>
-                <div class="lookup-form-row">
-                    <input type="text" id="lookup-student-number" placeholder="Enter your Computer / Student Number">
-                    <button onclick="InternshipWizard.lookupRecord()" class="btn btn-primary">🔍 Look Up</button>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-6 mb-8 lookup-card glass">
+                <h3 class="text-lg font-bold text-slate-900 font-outfit">Returning Student? Look Up Your Record</h3>
+                <div class="flex gap-3 mt-4 lookup-form-row">
+                    <input type="text" id="lookup-student-number" placeholder="Enter your Computer / Student Number" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
+                    <button onclick="InternshipWizard.lookupRecord()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-white font-medium shadow-sm hover:bg-slate-800 transition-all focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 btn btn-primary">🔍 Look Up</button>
                 </div>
             </div>
 
             <!-- Student Registration Card -->
-            <div class="card glass">
-                <div class="card-header" style="border: none; padding-bottom: 0;">
-                    <h2 class="section-title">Student Registration <span id="registration-saved-badge" class="green-saved-badge hide">✓ Saved</span></h2>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 card glass">
+                <div class="px-8 py-6 border-b border-slate-100 card-header">
+                    <h2 class="text-xl font-bold text-slate-900 font-outfit flex items-center gap-3 section-title">Student Registration <span id="registration-saved-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 green-saved-badge hide">✓ Saved</span></h2>
                 </div>
                 
-                <form id="internship-registration-form" class="dashboard-form" style="padding: 20px;">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="reg-full-name">Full Name *</label>
-                            <input type="text" id="reg-full-name" placeholder="e.g. Grace Tembo" required>
+                <form id="internship-registration-form" class="p-8 space-y-6 dashboard-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 form-grid">
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-full-name" class="text-sm font-semibold text-slate-700">Full Name *</label>
+                            <input type="text" id="reg-full-name" placeholder="e.g. Grace Tembo" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                         </div>
-                        <div class="form-group">
-                            <label for="reg-student-number">Computer / Student Number *</label>
-                            <input type="text" id="reg-student-number" placeholder="e.g. 2022010000" required>
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-student-number" class="text-sm font-semibold text-slate-700">Computer / Student Number *</label>
+                            <input type="text" id="reg-student-number" placeholder="e.g. 2022010000" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                         </div>
-                        <div class="form-group">
-                            <label for="reg-year-of-study">Year of Study *</label>
-                            <select id="reg-year-of-study" required>
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-year-of-study" class="text-sm font-semibold text-slate-700">Year of Study *</label>
+                            <select id="reg-year-of-study" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                                 <option value="" disabled selected>Select year</option>
                                 <option value="1st Year">1st Year</option>
                                 <option value="2nd Year">2nd Year</option>
@@ -70,9 +71,9 @@
                                 <option value="5th Year+">5th Year+</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label for="reg-academic-programme">Academic Programme *</label>
-                            <select id="reg-academic-programme" required>
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-academic-programme" class="text-sm font-semibold text-slate-700">Academic Programme *</label>
+                            <select id="reg-academic-programme" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                                 <option value="" disabled selected>Select programme</option>
                                 <option value="Bachelor of Arts in Development Studies">Bachelor of Arts in Development Studies</option>
                                 <option value="Bachelor of Arts in French Studies">Bachelor of Arts in French Studies</option>
@@ -95,40 +96,40 @@
                                 <option value="Bachelor of Social Work">Bachelor of Social Work</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label for="reg-affiliation">UNZAHSSA Affiliation</label>
-                            <select id="reg-affiliation" onchange="InternshipWizard.toggleAffiliationField()" required>
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-affiliation" class="text-sm font-semibold text-slate-700">UNZAHSSA Affiliation</label>
+                            <select id="reg-affiliation" onchange="InternshipWizard.toggleAffiliationField()" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                                 <option value="Non-Affiliated">Non-Affiliated</option>
                                 <option value="Affiliated Member">Affiliated Member</option>
                             </select>
                         </div>
-                        <div id="affiliation-number-wrapper" class="form-group hide">
-                            <label for="reg-affiliation-number">Affiliation Number *</label>
-                            <input type="text" id="reg-affiliation-number" placeholder="e.g. UNZAHSSA-2024-001">
+                        <div id="affiliation-number-wrapper" class="flex flex-col gap-1.5 form-group hide">
+                            <label for="reg-affiliation-number" class="text-sm font-semibold text-slate-700">Affiliation Number *</label>
+                            <input type="text" id="reg-affiliation-number" placeholder="e.g. UNZAHSSA-2024-001" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                         </div>
-                        <div class="form-group">
-                            <label for="reg-email">Email Address</label>
-                            <input type="email" id="reg-email" placeholder="you@example.com">
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-email" class="text-sm font-semibold text-slate-700">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                         </div>
-                        <div class="form-group">
-                            <label for="reg-phone">Phone Number</label>
-                            <input type="tel" id="reg-phone" placeholder="+260 9XX XXX XXX">
+                        <div class="flex flex-col gap-1.5 form-group">
+                            <label for="reg-phone" class="text-sm font-semibold text-slate-700">Phone Number</label>
+                            <input type="tel" id="reg-phone" placeholder="+260 9XX XXX XXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                         </div>
                     </div>
 
                     <!-- Target Organizations tags input -->
-                    <div class="form-group" style="margin-top: 15px;">
-                        <label>Target Institutions / Organisations</label>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="text" id="target-org-input" placeholder="Type an organisation name and press Enter">
-                            <button type="button" onclick="InternshipWizard.addTargetOrg()" class="btn btn-secondary">+</button>
+                    <div class="flex flex-col gap-1.5 mt-6 form-group">
+                        <label class="text-sm font-semibold text-slate-700">Target Institutions / Organisations</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="target-org-input" placeholder="Type an organisation name and press Enter" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
+                            <button type="button" onclick="InternshipWizard.addTargetOrg()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-medium shadow-sm hover:bg-slate-50 transition-all btn btn-secondary">+</button>
                         </div>
-                        <div id="target-orgs-container" class="tags-container">
+                        <div id="target-orgs-container" class="flex flex-wrap gap-2 mt-2 tags-container">
                             <!-- Tags here -->
                         </div>
                     </div>
 
-                    <button type="submit" id="save-registration-btn" class="btn btn-primary" style="margin-top: 20px;">Save Registration</button>
+                    <button type="submit" id="save-registration-btn" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 text-white font-medium shadow-sm hover:bg-slate-800 transition-all focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 mt-6 btn btn-primary">Save Registration</button>
                 </form>
             </div>
         </div>
@@ -136,93 +137,94 @@
         <!-- ================== STEP 2: CV & LETTER ================== -->
         <div id="step-2-pane" class="wizard-step-pane hide">
             <!-- Locked Alert -->
-            <div id="step-2-locked-alert" class="card glass center" style="padding: 40px;">
-                <p style="color: #3182ce; font-weight: 500; font-size: 15px;">Please complete Step 1 &mdash; Registration first.</p>
-                <p class="muted">Save your registration details before building your CV.</p>
+            <div id="step-2-locked-alert" class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-10 text-center flex flex-col items-center justify-center card glass center">
+                <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-4">🔒</div>
+                <p class="text-blue-600 font-semibold text-lg mb-2">Please complete Step 1 &mdash; Registration first.</p>
+                <p class="text-slate-500 muted">Save your registration details before building your CV.</p>
             </div>
 
             <div id="step-2-unlocked-content" class="hide">
-                <div class="dashboard-grid-two-col">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 dashboard-grid-two-col">
                     <!-- Left: CV Builder form -->
-                    <div class="card glass" style="padding: 20px;">
-                        <h2 class="section-title">Build Your Professional CV</h2>
-                        <form id="cv-builder-form" class="dashboard-form">
-                            <div class="form-group">
-                                <label for="cv-objective">Career Objective</label>
-                                <textarea id="cv-objective" rows="4" placeholder="Briefly introduce your career goals and what you offer..."></textarea>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-8 card glass">
+                        <h2 class="text-xl font-bold text-slate-900 font-outfit mb-6 section-title">Build Your Professional CV</h2>
+                        <form id="cv-builder-form" class="space-y-6 dashboard-form">
+                            <div class="flex flex-col gap-1.5 form-group">
+                                <label for="cv-objective" class="text-sm font-semibold text-slate-700">Career Objective</label>
+                                <textarea id="cv-objective" rows="4" placeholder="Briefly introduce your career goals and what you offer..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm resize-y"></textarea>
                             </div>
 
                             <div class="cv-section-repeater">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
-                                    <label>Education History</label>
-                                    <button type="button" onclick="InternshipWizard.addEducationField()" class="btn btn-sm btn-ghost">+ Add School</button>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="text-sm font-semibold text-slate-700">Education History</label>
+                                    <button type="button" onclick="InternshipWizard.addEducationField()" class="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors btn btn-sm btn-ghost">+ Add School</button>
                                 </div>
-                                <div id="education-repeater-container">
+                                <div id="education-repeater-container" class="space-y-3">
                                     <!-- Dynamic fields -->
                                 </div>
                             </div>
 
-                            <div class="cv-section-repeater" style="margin-top: 20px;">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
-                                    <label>Work Experience</label>
-                                    <button type="button" onclick="InternshipWizard.addExperienceField()" class="btn btn-sm btn-ghost">+ Add Company</button>
+                            <div class="cv-section-repeater mt-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="text-sm font-semibold text-slate-700">Work Experience</label>
+                                    <button type="button" onclick="InternshipWizard.addExperienceField()" class="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors btn btn-sm btn-ghost">+ Add Company</button>
                                 </div>
-                                <div id="experience-repeater-container">
+                                <div id="experience-repeater-container" class="space-y-3">
                                     <!-- Dynamic fields -->
                                 </div>
                             </div>
 
-                            <div class="form-group" style="margin-top: 20px;">
-                                <label for="cv-skills">Skills & Core Competencies (Comma Separated)</label>
-                                <input type="text" id="cv-skills" placeholder="e.g. Data Analysis, Research, Public Speaking">
+                            <div class="flex flex-col gap-1.5 mt-6 form-group">
+                                <label for="cv-skills" class="text-sm font-semibold text-slate-700">Skills & Core Competencies (Comma Separated)</label>
+                                <input type="text" id="cv-skills" placeholder="e.g. Data Analysis, Research, Public Speaking" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                             </div>
 
-                            <div class="form-group">
-                                <label for="cv-achievements">Achievements & Extras</label>
-                                <textarea id="cv-achievements" rows="3" placeholder="Grievances resolutions, societies, leadership roles..."></textarea>
+                            <div class="flex flex-col gap-1.5 form-group">
+                                <label for="cv-achievements" class="text-sm font-semibold text-slate-700">Achievements & Extras</label>
+                                <textarea id="cv-achievements" rows="3" placeholder="Grievances resolutions, societies, leadership roles..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm resize-y"></textarea>
                             </div>
 
-                            <div class="cv-section-repeater">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
-                                    <label>Professional Referees</label>
-                                    <button type="button" onclick="InternshipWizard.addRefereeField()" class="btn btn-sm btn-ghost">+ Add Referee</button>
+                            <div class="cv-section-repeater mt-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="text-sm font-semibold text-slate-700">Professional Referees</label>
+                                    <button type="button" onclick="InternshipWizard.addRefereeField()" class="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1 transition-colors btn btn-sm btn-ghost">+ Add Referee</button>
                                 </div>
-                                <div id="referees-repeater-container">
+                                <div id="referees-repeater-container" class="space-y-3">
                                     <!-- Dynamic fields -->
                                 </div>
                             </div>
 
-                            <div style="display: flex; gap: 12px; margin-top: 20px;">
-                                <button type="submit" class="btn btn-primary">Save CV Details</button>
-                                <button type="button" onclick="InternshipWizard.downloadCVPDF()" class="btn btn-secondary">Download CV PDF</button>
+                            <div class="flex gap-3 mt-8">
+                                <button type="submit" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 text-white font-medium shadow-sm hover:bg-slate-800 transition-all btn btn-primary">Save CV Details</button>
+                                <button type="button" onclick="InternshipWizard.downloadCVPDF()" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-medium shadow-sm hover:bg-slate-50 transition-all btn btn-secondary">Download CV PDF</button>
                             </div>
                         </form>
                     </div>
 
                     <!-- Right: Application Letter Generation -->
-                    <div class="card glass" style="padding: 20px;">
-                        <h2 class="section-title">Tailored Application Letters</h2>
-                        <p class="muted">Generate structured, professional application letters for your target institutions.</p>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-8 card glass">
+                        <h2 class="text-xl font-bold text-slate-900 font-outfit mb-2 section-title">Tailored Application Letters</h2>
+                        <p class="text-slate-500 text-sm mb-6 muted">Generate structured, professional application letters for your target institutions.</p>
 
-                        <div class="dashboard-form" style="margin-top: 20px;">
-                            <div class="form-group">
-                                <label for="letter-target-org">Select Target Organisation</label>
-                                <select id="letter-target-org" onchange="InternshipWizard.autoGenerateLetterText()">
+                        <div class="space-y-6 dashboard-form">
+                            <div class="flex flex-col gap-1.5 form-group">
+                                <label for="letter-target-org" class="text-sm font-semibold text-slate-700">Select Target Organisation</label>
+                                <select id="letter-target-org" onchange="InternshipWizard.autoGenerateLetterText()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                                     <option value="" disabled selected>Select an organisation...</option>
                                 </select>
                             </div>
 
-                            <div class="form-group">
-                                <label for="letter-position">Applying Position / Department</label>
-                                <input type="text" id="letter-position" value="Internship Attachment" oninput="InternshipWizard.autoGenerateLetterText()">
+                            <div class="flex flex-col gap-1.5 form-group">
+                                <label for="letter-position" class="text-sm font-semibold text-slate-700">Applying Position / Department</label>
+                                <input type="text" id="letter-position" value="Internship Attachment" oninput="InternshipWizard.autoGenerateLetterText()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm">
                             </div>
 
-                            <div class="form-group">
-                                <label>Letter Content Preview</label>
-                                <textarea id="letter-content-text" rows="12" placeholder="Your tailored application letter text will auto-generate here..."></textarea>
+                            <div class="flex flex-col gap-1.5 form-group">
+                                <label class="text-sm font-semibold text-slate-700">Letter Content Preview</label>
+                                <textarea id="letter-content-text" rows="12" placeholder="Your tailored application letter text will auto-generate here..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition-all outline-none text-sm font-mono text-xs leading-relaxed resize-y"></textarea>
                             </div>
 
-                            <button onclick="InternshipWizard.generateAndDownloadLetter()" class="btn btn-primary btn-block">Download Letter PDF</button>
+                            <button onclick="InternshipWizard.generateAndDownloadLetter()" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl bg-slate-900 text-white font-medium shadow-sm hover:bg-slate-800 transition-all btn btn-primary btn-block">Download Letter PDF</button>
                         </div>
                     </div>
                 </div>
@@ -232,55 +234,59 @@
         <!-- ================== STEP 3: DOCUMENTS ================== -->
         <div id="step-3-pane" class="wizard-step-pane hide">
             <!-- Locked Alert -->
-            <div id="step-3-locked-alert" class="card glass center" style="padding: 40px;">
-                <p style="color: #3182ce; font-weight: 500; font-size: 15px;">Please complete Step 1 &mdash; Registration first.</p>
-                <p class="muted">Your student profile is needed before uploading documents.</p>
+            <div id="step-3-locked-alert" class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-10 text-center flex flex-col items-center justify-center card glass center">
+                <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-4">🔒</div>
+                <p class="text-blue-600 font-semibold text-lg mb-2">Please complete Step 1 &mdash; Registration first.</p>
+                <p class="text-slate-500 muted">Your student profile is needed before uploading documents.</p>
             </div>
 
             <div id="step-3-unlocked-content" class="hide">
-                <div class="card glass" style="padding: 25px;">
-                    <h2 class="section-title">Credentials Document Uploads</h2>
-                    <p class="muted" style="margin-bottom: 20px;">Please upload copies of your academic documents for submission verification. Allowed: PDF, JPG, PNG (Max 10MB).</p>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 p-8 card glass">
+                    <h2 class="text-xl font-bold text-slate-900 font-outfit mb-2 section-title">Credentials Document Uploads</h2>
+                    <p class="text-slate-500 text-sm mb-8 muted">Please upload copies of your academic documents for submission verification. Allowed: PDF, JPG, PNG (Max 10MB).</p>
 
-                    <div class="dashboard-grid-two-col">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 dashboard-grid-two-col">
                         <!-- NRC Upload Dropzone -->
                         <div>
-                            <h3>National Registration Card (NRC)</h3>
-                            <div class="upload-dropzone" onclick="document.getElementById('nrc-file-input').click()">
-                                <input type="file" id="nrc-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('nrc', this)">
-                                <span>📁 Click or drag file here</span>
-                                <p>Select copy of your NRC</p>
+                            <h3 class="text-sm font-semibold text-slate-700 mb-3">National Registration Card (NRC)</h3>
+                            <div class="border-2 border-dashed border-slate-300 bg-slate-50 rounded-2xl p-8 text-center cursor-pointer hover:bg-slate-100 hover:border-slate-400 transition-all upload-dropzone" onclick="document.getElementById('nrc-file-input').click()">
+                                <input type="file" id="nrc-file-input" class="hidden hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('nrc', this)">
+                                <span class="block text-2xl mb-2">📁</span>
+                                <span class="font-medium text-slate-700 block mb-1">Click or drag file here</span>
+                                <p class="text-xs text-slate-500">Select copy of your NRC</p>
                             </div>
-                            <div id="nrc-status-row" class="uploaded-file-row hide">
-                                <span id="nrc-file-name" class="uploaded-file-name">nrc_copy.pdf</span>
-                                <span class="uploaded-file-status">Uploaded ✓</span>
+                            <div id="nrc-status-row" class="flex items-center justify-between p-3 mt-3 bg-emerald-50 border border-emerald-100 rounded-xl uploaded-file-row hide">
+                                <span id="nrc-file-name" class="text-sm font-medium text-emerald-800 truncate uploaded-file-name">nrc_copy.pdf</span>
+                                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wide uploaded-file-status">Uploaded ✓</span>
                             </div>
                         </div>
 
                         <!-- Transcript Upload Dropzone -->
                         <div>
-                            <h3>Academic Transcript</h3>
-                            <div class="upload-dropzone" onclick="document.getElementById('transcript-file-input').click()">
-                                <input type="file" id="transcript-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('transcript', this)">
-                                <span>📁 Click or drag file here</span>
-                                <p>Select copy of your official transcript</p>
+                            <h3 class="text-sm font-semibold text-slate-700 mb-3">Academic Transcript</h3>
+                            <div class="border-2 border-dashed border-slate-300 bg-slate-50 rounded-2xl p-8 text-center cursor-pointer hover:bg-slate-100 hover:border-slate-400 transition-all upload-dropzone" onclick="document.getElementById('transcript-file-input').click()">
+                                <input type="file" id="transcript-file-input" class="hidden hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('transcript', this)">
+                                <span class="block text-2xl mb-2">📁</span>
+                                <span class="font-medium text-slate-700 block mb-1">Click or drag file here</span>
+                                <p class="text-xs text-slate-500">Select copy of your official transcript</p>
                             </div>
-                            <div id="transcript-status-row" class="uploaded-file-row hide">
-                                <span id="transcript-file-name" class="uploaded-file-name">transcript.pdf</span>
-                                <span class="uploaded-file-status">Uploaded ✓</span>
+                            <div id="transcript-status-row" class="flex items-center justify-between p-3 mt-3 bg-emerald-50 border border-emerald-100 rounded-xl uploaded-file-row hide">
+                                <span id="transcript-file-name" class="text-sm font-medium text-emerald-800 truncate uploaded-file-name">transcript.pdf</span>
+                                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wide uploaded-file-status">Uploaded ✓</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Other Certificates -->
-                    <div style="margin-top: 30px;">
-                        <h3>Additional Certificates / recommendation letters</h3>
-                        <div class="upload-dropzone" onclick="document.getElementById('certs-file-input').click()">
-                            <input type="file" id="certs-file-input" class="hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('certificate', this)">
-                            <span>📁 Click to add a certificate file</span>
-                            <p>Upload any supportive qualifications</p>
+                    <div class="mt-10 pt-8 border-t border-slate-100">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-3">Additional Certificates / recommendation letters</h3>
+                        <div class="border-2 border-dashed border-slate-300 bg-slate-50 rounded-2xl p-8 text-center cursor-pointer hover:bg-slate-100 hover:border-slate-400 transition-all upload-dropzone" onclick="document.getElementById('certs-file-input').click()">
+                            <input type="file" id="certs-file-input" class="hidden hide" accept=".pdf,.png,.jpg,.jpeg" onchange="InternshipWizard.handleFileUpload('certificate', this)">
+                            <span class="block text-2xl mb-2">📁</span>
+                            <span class="font-medium text-slate-700 block mb-1">Click to add a certificate file</span>
+                            <p class="text-xs text-slate-500">Upload any supportive qualifications</p>
                         </div>
-                        <div id="certificates-list" class="uploaded-certificates-container">
+                        <div id="certificates-list" class="space-y-3 mt-4 uploaded-certificates-container">
                             <!-- Certificates rows -->
                         </div>
                     </div>
